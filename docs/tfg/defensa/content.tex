@@ -27,7 +27,7 @@
 \begin{column}{.56\textwidth}
 \centering
 \includegraphics[width=\linewidth,height=103mm,keepaspectratio]{assets/referencias_visuales/electrodos.jpg}\par
-\figurecaption{1}{\href{https://www.pexels.com/photo/medical-instruments-on-electrocardiogram-printout-35044386/}{Electrodos sobre un ECG. Marta Branco, Pexels.}}
+
 \end{column}
 \begin{column}{.39\textwidth}
 {\color{UOGreen}\fontsize{42}{49}\selectfont 19,8 millones\par}
@@ -39,7 +39,7 @@
 {\fontsize{19}{25}\selectfont Pocos positivos para\\entrenar y evaluar.\par}
 \end{column}
 \end{columns}
-\note{La OMS estima que en 2022 murieron 19,8 millones de personas por enfermedades cardiovasculares. Dentro de ese contexto, Brugada plantea una dificultad distinta: al haber pocos casos, cuesta reunir ECG positivos confirmados que cubran la variedad de trazados y reservar suficientes positivos para evaluar el modelo. En Brugada esto importa especialmente porque el patrón puede ser intermitente, incluso en un mismo paciente.}
+\note{La OMS estima que en 2022 murieron 19,8 millones de personas por enfermedades cardiovasculares. Dentro de ese contexto, Brugada plantea una dificultad distinta: al haber pocos casos, cuesta reunir ECG positivos confirmados que cubran la variedad de trazados y reservar suficientes positivos para evaluar el modelo. En Brugada esto importa especialmente porque el patrón puede ser intermitente, incluso en un mismo paciente. Créditos visuales: \href{https://www.pexels.com/photo/medical-instruments-on-electrocardiogram-printout-35044386/}{Electrodos sobre un ECG. Marta Branco, Pexels.}}
 \end{frame}}
 
 \expandafter\newcommand\csname Slidep02\endcsname{%
@@ -50,8 +50,6 @@
 \begin{scope}[shift={(current page.north west)}]
 \node[anchor=north west,inner sep=0pt] at (0,0)
   {\includegraphics[viewport=0 86 1000 420,clip,width=\paperwidth]{assets/referencias_visuales/electrocardiograma_papel_adjunto.png}};
-\node[anchor=north west,inner sep=0pt,text width=288mm] at (16,169)
-  {\figurecaption{2}{Electrocardiograma en papel.}};
 \node[anchor=north west,inner sep=0pt,text=UOInk] at (16,118)
   {\fontsize{40}{47}\selectfont Electrocardiograma en formato imagen};
 \node[anchor=north west,inner sep=0pt,text=UOGreen] at (16,143)
@@ -60,7 +58,7 @@
   {\fontsize{11}{14}\selectfont\insertframenumber};
 \end{scope}
 \end{tikzpicture}
-\note{El análisis automático suele empezar por la señal digital, que permite medir amplitudes e intervalos. Aquí represento la señal como imagen para comprobar si un modelo de visión y lenguaje puede reconocer diferencias en la forma del trazado cuando solo tiene unos pocos ejemplos. La foto ilustra cómo se ve un ECG en papel. En el experimento, ambos modelos reciben imágenes renderizadas de un latido de V1.}
+\note{El análisis automático suele empezar por la señal digital, que permite medir amplitudes e intervalos. Aquí represento la señal como imagen para comprobar si un modelo de visión y lenguaje puede reconocer diferencias en la forma del trazado cuando solo tiene unos pocos ejemplos. La foto ilustra cómo se ve un ECG en papel. En el experimento, ambos modelos reciben imágenes renderizadas de un latido de V1. Créditos visuales: Electrocardiograma en papel.}
 \end{frame}}
 
 \expandafter\newcommand\csname Slidea03\endcsname{%
@@ -70,8 +68,8 @@
 \frametitle{Aprendizaje en contexto}
 \fullfigure[94mm]{icl_general_dong2024.pdf}
 \takeaway{Instrucciones y ejemplos etiquetados orientan la respuesta a una consulta nueva, sin actualizar los pesos.}
-\figurecaption{3}{Esquema de ICL en una tarea de texto, adaptado de Dong y colaboradores (2024).}
-\note{A Gemma le mostramos instrucciones, varias imágenes con sus etiquetas y, al final, el ECG que queremos clasificar. Sus pesos permanecen fijos. El esquema ilustra el mismo principio con texto. En nuestro caso, cada demostración incluye un ECG y su etiqueta.}
+
+\note{A Gemma le mostramos instrucciones, varias imágenes con sus etiquetas y, al final, el ECG que queremos clasificar. Sus pesos permanecen fijos. El esquema ilustra el mismo principio con texto. En nuestro caso, cada demostración incluye un ECG y su etiqueta. Créditos visuales: Esquema de ICL en una tarea de texto, adaptado de Dong y colaboradores (2024).}
 \end{frame}}
 
 \expandafter\newcommand\csname Slideobjetivos\endcsname{%
@@ -111,7 +109,7 @@
 \begin{column}{.49\textwidth}
 \centering
 \includegraphics[trim=0 735bp 0 0,clip,width=\linewidth,height=95mm,keepaspectratio]{assets/referencias_visuales/sangha.pdf}\par
-\figurecaption{4}{Conversión de señal a imagen. Sangha et al. (2022), CC BY 4.0.}
+
 \end{column}
 \begin{column}{.46\textwidth}
 {\color{UOGreen}\fontsize{24}{30}\selectfont ECG como señal\par}
@@ -124,7 +122,7 @@
 {\fontsize{19}{26}\selectfont Camba et al. (2026): Brugada y otros ECG.\par}
 \end{column}
 \end{columns}
-\note{Ribeiro estudió el análisis de señales digitales y Sangha evaluó CNN sobre imágenes de ECG. Camba y colaboradores ya aplicaron ICL a Brugada y Saleh exploró cómo entrenar con pocos casos de Brugada. Aquí comparamos Gemma y ResNet18 en tres escenarios que cambian el número y la procedencia de los ejemplos. \href{https://doi.org/10.1371/journal.pdig.0001222}{Saleh y colaboradores (2026).} La figura reproduce un esquema de Sangha y colaboradores. Fuente: \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC8948243/}{Sangha et al. (2022)}, CC BY 4.0.}
+\note{Ribeiro estudió el análisis de señales digitales y Sangha evaluó CNN sobre imágenes de ECG. Camba y colaboradores ya aplicaron ICL a Brugada y Saleh exploró cómo entrenar con pocos casos de Brugada. Aquí comparamos Gemma y ResNet18 en tres escenarios que cambian el número y la procedencia de los ejemplos. \href{https://doi.org/10.1371/journal.pdig.0001222}{Saleh y colaboradores (2026).} La figura reproduce un esquema de Sangha y colaboradores. Fuente: \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC8948243/}{Sangha et al. (2022)}, CC BY 4.0. Créditos visuales: Conversión de señal a imagen. Sangha et al. (2022), CC BY 4.0.}
 \end{frame}}
 
 \expandafter\newcommand\csname Slidelatido\endcsname{%
@@ -149,8 +147,8 @@
 {\fontsize{16}{22}\selectfont Repolarización ventricular. Se observa si la onda está invertida.\par}
 \end{column}
 \end{columns}
-\figurecaption{5}{Morfología de un latido y regiones de interés. Elaboración propia.}
-\note{Leemos el trazado de izquierda a derecha. La P corresponde a la activación de las aurículas y el QRS, a la de los ventrículos. En el bloqueo de rama derecha, o RBBB, el ventrículo derecho se activa con retraso y puede aparecer una segunda deflexión positiva al final del QRS. En el simulador, RBBB etiqueta ese rasgo morfológico. Después del punto J miramos si el ST se eleva respecto a la línea de base y si la onda T, que corresponde a la repolarización ventricular, apunta hacia abajo.}
+
+\note{Leemos el trazado de izquierda a derecha. La P corresponde a la activación de las aurículas y el QRS, a la de los ventrículos. En el bloqueo de rama derecha, o RBBB, el ventrículo derecho se activa con retraso y puede aparecer una segunda deflexión positiva al final del QRS. En el simulador, RBBB etiqueta ese rasgo morfológico. Después del punto J miramos si el ST se eleva respecto a la línea de base y si la onda T, que corresponde a la repolarización ventricular, apunta hacia abajo. Créditos visuales: Morfología de un latido y regiones de interés. Elaboración propia.}
 \end{frame}}
 
 \expandafter\newcommand\csname Slidep03\endcsname{%
@@ -162,17 +160,17 @@
 \begin{column}{.63\textwidth}
 \centering
 \includegraphics[width=\linewidth]{assets/fig_brugada_pattern.pdf}\par
-\figurecaption{6}{Comparación esquemática del patrón de Brugada. Elaboración propia.}
+
 \vspace{5mm}
 {\fontsize{18}{24}\selectfont QRS terminal \quad --\quad Elevación del ST \quad --\quad Onda T negativa\par}
 \end{column}
 \begin{column}{.35\textwidth}
 \centering
 \includegraphics[width=\linewidth,height=101mm,keepaspectratio]{assets/brugada_patterns_orphanet.pdf}\par
-\figurecaption{7}{Napolitano y Priori (2006), CC BY 2.0.}
+
 \end{column}
 \end{columns}
-\note{La figura localiza en V1 las regiones que se examinan en un trazado sospechoso: el final del QRS, el ST y la onda T. En Brugada sus cambios pueden ser intermitentes, lo que añade dificultad a la hora de reunir ejemplos representativos de una enfermedad ya poco frecuente. La etiqueta clínica se asigna al paciente y puede incorporar información del ECG completo y de otras pruebas.}
+\note{La figura localiza en V1 las regiones que se examinan en un trazado sospechoso: el final del QRS, el ST y la onda T. En Brugada sus cambios pueden ser intermitentes, lo que añade dificultad a la hora de reunir ejemplos representativos de una enfermedad ya poco frecuente. La etiqueta clínica se asigna al paciente y puede incorporar información del ECG completo y de otras pruebas. Créditos visuales: Comparación esquemática del patrón de Brugada. Elaboración propia. Napolitano y Priori (2006), CC BY 2.0.}
 \end{frame}}
 
 \expandafter\newcommand\csname Slidea15\endcsname{%
@@ -220,8 +218,8 @@
 \end{column}
 \end{columns}
 \vspace{3mm}
-\figurecaption{8}{\href{https://commons.wikimedia.org/wiki/File:LeNet-5_architecture.svg}{Arquitectura LeNet-5, Zhang y colaboradores. Dive into Deep Learning (CC BY-SA 4.0).}}
-\note{Una convolución recorre la imagen con filtros cuyos coeficientes aprende la red. Un filtro puede resaltar, por ejemplo, los bordes del trazado. El pooling resume las activaciones y reduce su resolución espacial. La capa de clasificación usa esas características para producir una predicción. Durante el entrenamiento, el error respecto a las etiquetas guía el ajuste de los pesos.}
+
+\note{Una convolución recorre la imagen con filtros cuyos coeficientes aprende la red. Un filtro puede resaltar, por ejemplo, los bordes del trazado. El pooling resume las activaciones y reduce su resolución espacial. La capa de clasificación usa esas características para producir una predicción. Durante el entrenamiento, el error respecto a las etiquetas guía el ajuste de los pesos. Créditos visuales: \href{https://commons.wikimedia.org/wiki/File:LeNet-5_architecture.svg}{Arquitectura LeNet-5, Zhang y colaboradores. Dive into Deep Learning (CC BY-SA 4.0).}}
 \end{frame}}
 
 \expandafter\newcommand\csname Slidep05\endcsname{%
@@ -234,16 +232,16 @@
 \includegraphics[width=\linewidth,height=91mm,keepaspectratio]{assets/comparison_simulator_panel.pdf}\par
 \vspace{3mm}
 {\fontsize{22}{29}\selectfont\SimPatients{} casos, \SimPositive{} positivos\par}
-\figurecaption{9}{Trazado del simulador QRS/ST. Elaboración propia.}
+
 \end{column}
 \begin{column}{.47\textwidth}\centering
 \includegraphics[width=\linewidth,height=91mm,keepaspectratio]{assets/comparison_huca_panel.pdf}\par
 \vspace{3mm}
 {\fontsize{22}{29}\selectfont\HucaPatients{} pacientes, \HucaPositive{} positivos\par}
-\figurecaption{10}{Trazado renderizado del HUCA. Elaboración propia.}
+
 \end{column}
 \end{columns}
-\note{Los dos conjuntos aportan imágenes de un latido de V1. El simulador genera \SimPatients{} casos y sus etiquetas describen rasgos morfológicos. El HUCA aporta \HucaPatients{} pacientes con una etiqueta clínica por persona. Los trazados que se muestran son ejemplos independientes.}
+\note{Los dos conjuntos aportan imágenes de un latido de V1. El simulador genera \SimPatients{} casos y sus etiquetas describen rasgos morfológicos. El HUCA aporta \HucaPatients{} pacientes con una etiqueta clínica por persona. Los trazados que se muestran son ejemplos independientes. Créditos visuales: Trazado del simulador QRS/ST. Elaboración propia. Trazado renderizado del HUCA. Elaboración propia.}
 \end{frame}}
 
 \expandafter\newcommand\csname Slidep06\endcsname{%
@@ -253,8 +251,8 @@
 \frametitle{Simulador QRS/ST}
 \fullfigure[109mm]{gaussian_generator.drawio.pdf}
 \takeaway{El latido se construye como suma de gaussianas.}
-\figurecaption{11}{Simulador QRS/ST mediante componentes gaussianas. Elaboración propia, basado en Sayadi et al. (2010).}
-\note{El simulador construye cada latido sumando gaussianas. Su amplitud, posición y anchura permiten modificar regiones de las ondas. Sayadi y colaboradores utilizaron componentes gaussianos en un modelo dinámico. El simulador de este trabajo suma directamente los componentes. Las etiquetas se asignan a partir de los rasgos que aparecen en el latido generado.}
+
+\note{El simulador construye cada latido sumando gaussianas. Su amplitud, posición y anchura permiten modificar regiones de las ondas. Sayadi y colaboradores utilizaron componentes gaussianos en un modelo dinámico. El simulador de este trabajo suma directamente los componentes. Las etiquetas se asignan a partir de los rasgos que aparecen en el latido generado. Créditos visuales: Simulador QRS/ST mediante componentes gaussianas. Elaboración propia, basado en Sayadi et al. (2010).}
 \end{frame}}
 
 \expandafter\newcommand\csname Slidea04\endcsname{%
@@ -263,8 +261,8 @@
 \begin{frame}[c]\hypertarget{a04}{}
 \frametitle{Familias del simulador}
 \fullfigure[108mm]{fig_synthetic_examples.pdf}
-\figurecaption{12}{Familias de trazados del simulador QRS/ST. Elaboración propia.}
-\note{Las familias incluyen un trazado de referencia y distintas combinaciones de cambios en el QRS, el ST y la onda T. Cada familia permite generar ejemplos con una morfología distinta.}
+
+\note{Las familias incluyen un trazado de referencia y distintas combinaciones de cambios en el QRS, el ST y la onda T. Cada familia permite generar ejemplos con una morfología distinta. Créditos visuales: Familias de trazados del simulador QRS/ST. Elaboración propia.}
 \end{frame}}
 
 \expandafter\newcommand\csname Slidehuca\endcsname{%
@@ -276,7 +274,7 @@
 \begin{column}{.55\textwidth}
 \centering
 \includegraphics[width=\linewidth,height=100mm,keepaspectratio]{assets/referencias_visuales/huca.jpg}\par
-\figurecaption{13}{\href{https://commons.wikimedia.org/wiki/File:HUCA.jpg}{Hospital Universitario Central de Asturias. LMLM, Wikimedia Commons (CC BY-SA 4.0).}}
+
 \end{column}
 \begin{column}{.41\textwidth}
 {\color{UOGreen}\fontsize{45}{52}\selectfont\HucaPatients{}}\enspace{\fontsize{23}{30}\selectfont pacientes}\par
@@ -288,7 +286,7 @@
 {\fontsize{19}{26}\selectfont Se excluyeron 46 casos dudosos.\par}
 \end{column}
 \end{columns}
-\note{La campaña evaluó \HucaPatients{} pacientes, con \HucaPositive{} etiquetas positivas y \HucaNegative{} negativas. Según la memoria, se excluyeron casos que los colaboradores clínicos aconsejaron dejar fuera por dudas de clasificación. En el código, los 46 casos excluidos son los que tenían a la vez la etiqueta positiva de Brugada y el indicador de patrón basal patológico en la copia de trabajo. La copia pública de PhysioNet tiene etiquetas distintas. Los recuentos de la diapositiva corresponden a la muestra utilizada en el TFG. La evaluación emplea las etiquetas de la copia de trabajo. Algunas difieren de los metadatos de la publicación de PhysioNet.}
+\note{La campaña evaluó \HucaPatients{} pacientes, con \HucaPositive{} etiquetas positivas y \HucaNegative{} negativas. Según la memoria, se excluyeron casos que los colaboradores clínicos aconsejaron dejar fuera por dudas de clasificación. En el código, los 46 casos excluidos son los que tenían a la vez la etiqueta positiva de Brugada y el indicador de patrón basal patológico en la copia de trabajo. La copia pública de PhysioNet tiene etiquetas distintas. Los recuentos de la diapositiva corresponden a la muestra utilizada en el TFG. La evaluación emplea las etiquetas de la copia de trabajo. Algunas difieren de los metadatos de la publicación de PhysioNet. Créditos visuales: \href{https://commons.wikimedia.org/wiki/File:HUCA.jpg}{Hospital Universitario Central de Asturias. LMLM, Wikimedia Commons (CC BY-SA 4.0).}}
 \end{frame}}
 
 \expandafter\newcommand\csname Slidep04\endcsname{%
@@ -297,8 +295,8 @@
 \begin{frame}[c]\hypertarget{p04}{}
 \frametitle{Diseño experimental}
 \fullfigure[108mm]{fig_pipeline_experimental.pdf}
-\figurecaption{14}{Diseño experimental de VLM/ICL y CNN. Elaboración propia.}
-\note{El esquema muestra dos formas de utilizar los ECG etiquetados. Empiezo por Gemma: las demostraciones forman parte de la consulta y el modelo clasifica con sus pesos fijos. En la otra rama, ResNet18 ajusta sus pesos antes de clasificar un ECG nuevo. A la derecha se resume cómo se evalúan los dos enfoques.}
+
+\note{El esquema muestra dos formas de utilizar los ECG etiquetados. Empiezo por Gemma: las demostraciones forman parte de la consulta y el modelo clasifica con sus pesos fijos. En la otra rama, ResNet18 ajusta sus pesos antes de clasificar un ECG nuevo. A la derecha se resume cómo se evalúan los dos enfoques. Créditos visuales: Diseño experimental de VLM/ICL y CNN. Elaboración propia.}
 \end{frame}}
 
 \expandafter\newcommand\csname Slidep08\endcsname{%
@@ -307,8 +305,8 @@
 \begin{frame}[c]\hypertarget{p08}{}
 \frametitle{Implementación del ICL con Gemma 4 E4B}
 \fullfigure[108mm]{vlm_icl_context_window.pdf}
-\figurecaption{15}{Clasificación mediante aprendizaje en contexto con pesos fijos. Elaboración propia.}
-\note{E4B es una variante compacta de la familia Gemma 4 de Google. La consulta contiene instrucciones, demostraciones etiquetadas y la imagen que se quiere clasificar. Se prueban selecciones estándar y balanceadas por clase. El modelo devuelve etiquetas estructuradas para calcular las métricas.}
+
+\note{E4B es una variante compacta de la familia Gemma 4 de Google. La consulta contiene instrucciones, demostraciones etiquetadas y la imagen que se quiere clasificar. Se prueban selecciones estándar y balanceadas por clase. El modelo devuelve etiquetas estructuradas para calcular las métricas. Créditos visuales: Clasificación mediante aprendizaje en contexto con pesos fijos. Elaboración propia.}
 \end{frame}}
 
 \expandafter\newcommand\csname Slidep07\endcsname{%
@@ -317,8 +315,8 @@
 \begin{frame}[c]\hypertarget{p07}{}
 \frametitle{Implementación de la CNN con ResNet18}
 \fullfigure[108mm]{cnn_convolutional_pipeline.pdf}
-\figurecaption{16}{Entrenamiento y predicción de la CNN ResNet18. Elaboración propia.}
-\note{La CNN utiliza ResNet18 preentrenada y ajusta la red completa. La imagen se convierte a gris, se redimensiona y se replica su intensidad en tres canales para respetar la entrada de ResNet18. El simulador requiere tres salidas morfológicas. El entrenamiento con HUCA utiliza una salida para la etiqueta clínica.}
+
+\note{La CNN utiliza ResNet18 preentrenada y ajusta la red completa. La imagen se convierte a gris, se redimensiona y se replica su intensidad en tres canales para respetar la entrada de ResNet18. El simulador requiere tres salidas morfológicas. El entrenamiento con HUCA utiliza una salida para la etiqueta clínica. Créditos visuales: Entrenamiento y predicción de la CNN ResNet18. Elaboración propia.}
 \end{frame}}
 
 \expandafter\newcommand\csname Slidea06\endcsname{%
@@ -327,8 +325,8 @@
 \begin{frame}[c]\hypertarget{a06}{}
 \frametitle{Inspección de activaciones con Grad-CAM}
 \fullfigure[101mm]{cnn_simulator_qrs_gradcam_example.pdf}
-\figurecaption{17}{Entrada V1, mapa Grad-CAM y superposición para la salida RBBB. Ejemplo cualitativo del simulador. Elaboración propia.}
-\note{El ejemplo muestra el mismo latido sintético de V1 y el mapa de Grad-CAM conservado para la salida asociada a RBBB. La primera imagen es el trazado, la segunda es el mapa y la tercera superpone ambos. Se aprecia una activación amplia que alcanza la zona del QRS y parte del trazado posterior. El color señala regiones relacionadas con la salida de la CNN en este caso. Es una inspección cualitativa y no demuestra por sí sola una interpretación clínica correcta.}
+
+\note{El ejemplo muestra el mismo latido sintético de V1 y el mapa de Grad-CAM conservado para la salida asociada a RBBB. La primera imagen es el trazado, la segunda es el mapa y la tercera superpone ambos. Se aprecia una activación amplia que alcanza la zona del QRS y parte del trazado posterior. El color señala regiones relacionadas con la salida de la CNN en este caso. Es una inspección cualitativa y no demuestra por sí sola una interpretación clínica correcta. Créditos visuales: Entrada V1, mapa Grad-CAM y superposición para la salida RBBB. Ejemplo cualitativo del simulador. Elaboración propia.}
 \end{frame}}
 
 \expandafter\newcommand\csname Slideescenarios\endcsname{%
@@ -358,8 +356,8 @@
 \begin{frame}[c]\hypertarget{p09}{}
 \frametitle{Protocolo de evaluación por paciente: LOOCV}
 \fullfigure[108mm]{clinical_fold_protocol.pdf}
-\figurecaption{18}{Protocolo LOOCV por paciente. Elaboración propia.}
-\note{K es el número de demostraciones para Gemma o casos de entrenamiento para ResNet18. Se evalúan cinco valores con tres semillas. Cada pliegue reserva un paciente para la prueba. La CNN clínica dispone además de ocho pacientes de validación para elegir época y umbral.}
+
+\note{K es el número de demostraciones para Gemma o casos de entrenamiento para ResNet18. Se evalúan cinco valores con tres semillas. Cada pliegue reserva un paciente para la prueba. La CNN clínica dispone además de ocho pacientes de validación para elegir época y umbral. Créditos visuales: Protocolo LOOCV por paciente. Elaboración propia.}
 \end{frame}}
 
 \expandafter\newcommand\csname Slidemetricas\endcsname{%
@@ -403,7 +401,7 @@
 {\color{UOLine}\hrule height0.5pt}
 \vspace{4mm}
 {\fontsize{18}{25}\selectfont\color{UOGreen} Triaje\enspace {\color{UOInk} Reducir casos omitidos y controlar las falsas alarmas.}\par}
-\figurecaption{19}{Matriz de confusión conceptual y métricas binarias. Elaboración propia. Definiciones de scikit-learn.}
+
 \note{La exactitud global puede parecer alta si predominan los negativos y el modelo casi siempre predice esa clase. La exactitud balanceada promedia sensibilidad y especificidad, por lo que cada clase pesa lo mismo aunque sus tamaños difieran. La sensibilidad es la proporción de positivos de referencia que se detectan. Un falso negativo es un positivo de referencia que el modelo clasifica como negativo. La especificidad es la proporción de negativos de referencia que se descartan. Un falso positivo es un negativo que se señala como positivo.
 
 F1 se calcula para la clase positiva y es la media armónica de precisión y sensibilidad. La precisión indica cuántos de los casos señalados son positivos según la referencia. F1 disminuye cuando se acumulan falsos positivos o falsos negativos, pero no incluye los verdaderos negativos y no asigna por sí sola un mayor coste clínico a omitir un caso. Tampoco la exactitud balanceada expresa la utilidad clínica de los errores: da el mismo peso a la sensibilidad y la especificidad, no un coste asistencial acordado.
@@ -414,7 +412,7 @@ En la evaluación del HUCA, positivo se refiere a la etiqueta clínica empleada.
 
 Fuentes: \href{https://scikit-learn.org/stable/modules/generated/sklearn.metrics.balanced_accuracy_score.html}{scikit-learn: exactitud balanceada}. \href{https://scikit-learn.org/stable/modules/generated/sklearn.metrics.f1_score.html}{F1}. \href{https://scikit-learn.org/stable/modules/generated/sklearn.metrics.recall_score.html}{sensibilidad o recall}. \href{https://scikit-learn.org/stable/modules/generated/sklearn.metrics.precision_score.html}{precisión}.
 
-La matriz de confusión de esta diapositiva es un esquema conceptual sin recuentos, no un resultado experimental. Las filas son la etiqueta de referencia y las columnas la predicción. La diagonal representa los aciertos. Las celdas fuera de la diagonal distinguen casos omitidos y falsas alarmas. BA equivale a la media de sensibilidad y especificidad. Al dar un cincuenta por ciento a cada clase, aumenta el peso relativo de la minoritaria respecto a la exactitud global. F1 equivale a dos veces VP dividido entre dos veces VP más FP más FN. Combina precisión y sensibilidad mediante su media armónica. Las fórmulas se conservan en las notas para dejar la diapositiva como apoyo visual.}
+La matriz de confusión de esta diapositiva es un esquema conceptual sin recuentos, no un resultado experimental. Las filas son la etiqueta de referencia y las columnas la predicción. La diagonal representa los aciertos. Las celdas fuera de la diagonal distinguen casos omitidos y falsas alarmas. BA equivale a la media de sensibilidad y especificidad. Al dar un cincuenta por ciento a cada clase, aumenta el peso relativo de la minoritaria respecto a la exactitud global. F1 equivale a dos veces VP dividido entre dos veces VP más FP más FN. Combina precisión y sensibilidad mediante su media armónica. Las fórmulas se conservan en las notas para dejar la diapositiva como apoyo visual. Créditos visuales: Matriz de confusión conceptual y métricas binarias. Elaboración propia. Definiciones de scikit-learn.}
 \end{frame}}
 
 \expandafter\newcommand\csname Slideescenario_simulador\endcsname{%
@@ -435,16 +433,16 @@ La matriz de confusión de esta diapositiva es un esquema conceptual sin recuent
 \begin{minipage}[c][92mm][c]{\linewidth}\centering
 \includegraphics[width=\linewidth,height=92mm,keepaspectratio]{assets/comparison_simulator_ba_by_k.pdf}
 \end{minipage}\par
-\figurecaption{20}{Exactitud balanceada en el simulador. Elaboración propia.}
+
 \end{column}
 \begin{column}{.49\textwidth}\centering
 \begin{minipage}[c][92mm][c]{\linewidth}\centering
 \includegraphics[width=\linewidth,height=92mm,keepaspectratio]{assets/comparison_simulator_f1_by_k.pdf}
 \end{minipage}\par
-\figurecaption{21}{F1 en el simulador. Elaboración propia.}
+
 \end{column}
 \end{columns}
-\note{El eje horizontal indica el número de ejemplos. Gemma, con demostraciones balanceadas, llega a una exactitud balanceada de \SimVlmBA{}. La referencia ResNet18 llega a \SimCnnBA{}. Ambos métodos mejoran a medida que aumenta el número de ejemplos. Las barras muestran la desviación estándar entre tres semillas. F1 resume la precisión y la sensibilidad de la clase positiva.}
+\note{El eje horizontal indica el número de ejemplos. Gemma, con demostraciones balanceadas, llega a una exactitud balanceada de \SimVlmBA{}. La referencia ResNet18 llega a \SimCnnBA{}. Ambos métodos mejoran a medida que aumenta el número de ejemplos. Las barras muestran la desviación estándar entre tres semillas. F1 resume la precisión y la sensibilidad de la clase positiva. Créditos visuales: Exactitud balanceada en el simulador. Elaboración propia. F1 en el simulador. Elaboración propia.}
 \end{frame}}
 
 \expandafter\newcommand\csname Slidea07\endcsname{%
@@ -457,16 +455,16 @@ La matriz de confusión de esta diapositiva es un esquema conceptual sin recuent
 \begin{minipage}[c][92mm][c]{\linewidth}\centering
 \includegraphics[width=\linewidth,height=92mm,keepaspectratio]{assets/vlm_simulator_qrs_balanced_k32_confusion_matrix.pdf}
 \end{minipage}\par
-\figurecaption{22}{Matriz de confusión de Gemma. Elaboración propia.}
+
 \end{column}
 \begin{column}{.49\textwidth}\centering
 \begin{minipage}[c][92mm][c]{\linewidth}\centering
 \includegraphics[width=\linewidth,height=92mm,keepaspectratio]{assets/cnn_simulator_qrs_k32_confusion_matrix.pdf}
 \end{minipage}\par
-\figurecaption{23}{Matriz de confusión de la CNN. Elaboración propia.}
+
 \end{column}
 \end{columns}
-\note{A la izquierda se ve Gemma con 32 demostraciones balanceadas y a la derecha ResNet18 con el mismo número de ejemplos de entrenamiento. Las filas separan positivos y negativos reales. Gemma genera menos falsos positivos en esta comparación. Cada matriz reúne tres evaluaciones sobre los mismos casos.}
+\note{A la izquierda se ve Gemma con 32 demostraciones balanceadas y a la derecha ResNet18 con el mismo número de ejemplos de entrenamiento. Las filas separan positivos y negativos reales. Gemma genera menos falsos positivos en esta comparación. Cada matriz reúne tres evaluaciones sobre los mismos casos. Créditos visuales: Matriz de confusión de Gemma. Elaboración propia. Matriz de confusión de la CNN. Elaboración propia.}
 \end{frame}}
 
 \expandafter\newcommand\csname Slideescenario_transferencia\endcsname{%
@@ -486,8 +484,8 @@ La matriz de confusión de esta diapositiva es un esquema conceptual sin recuent
 \includegraphics[width=260mm,height=104mm,keepaspectratio]{assets/referencias_visuales/tarmac_domain.png}\par
 \vspace{2mm}
 {\fontsize{18}{24}\selectfont Simulador \(\rightarrow\) HUCA\par}
-\figurecaption{24}{\href{https://www.tarmacview.com/es/glossary/domain-adaptation/}{Fuente de la ilustración: TarmacView, glosario de adaptación de dominio.}}
-\note{La ilustración muestra qué significa entrenar con imágenes de un origen y evaluar con imágenes de otro. Aquí pasamos de latidos simulados a registros del HUCA. Cambian el aspecto del trazado y la etiqueta evaluada: primero se describen rasgos de un latido y después se clasifica al paciente. En la CNN se probó incorporar imágenes del HUCA sin sus etiquetas para reducir la diferencia visual.}
+
+\note{La ilustración muestra qué significa entrenar con imágenes de un origen y evaluar con imágenes de otro. Aquí pasamos de latidos simulados a registros del HUCA. Cambian el aspecto del trazado y la etiqueta evaluada: primero se describen rasgos de un latido y después se clasifica al paciente. En la CNN se probó incorporar imágenes del HUCA sin sus etiquetas para reducir la diferencia visual. Créditos visuales: \href{https://www.tarmacview.com/es/glossary/domain-adaptation/}{Fuente de la ilustración: TarmacView, glosario de adaptación de dominio.}}
 \end{frame}}
 
 \expandafter\newcommand\csname Slidea11\endcsname{%
@@ -506,8 +504,8 @@ La matriz de confusión de esta diapositiva es un esquema conceptual sin recuent
 \vspace{3mm}
 \includegraphics[width=245mm]{assets/context_standard.pdf}\par
 \includegraphics[width=245mm]{assets/context_xaxis.pdf}\par
-\figurecaption{25}{Efecto del origen de los ejemplos con selección estándar. Elaboración propia.}
-\note{Con selección estándar, se compara el efecto del origen de las demostraciones. Las consultas clínicas se benefician de ejemplos del HUCA, mientras que las demostraciones simuladas aportan poco al clasificar los registros clínicos.}
+
+\note{Con selección estándar, se compara el efecto del origen de las demostraciones. Las consultas clínicas se benefician de ejemplos del HUCA, mientras que las demostraciones simuladas aportan poco al clasificar los registros clínicos. Créditos visuales: Efecto del origen de los ejemplos con selección estándar. Elaboración propia.}
 \end{frame}}
 
 \expandafter\newcommand\csname Slidep11\endcsname{%
@@ -516,8 +514,8 @@ La matriz de confusión de esta diapositiva es un esquema conceptual sin recuent
 \begin{frame}[c]\hypertarget{p11}{}
 \frametitle{CNN entrenada en el simulador y evaluada en el HUCA}
 \fullfigure[108mm]{domain_gap_cnn_ba_by_k.pdf}
-\figurecaption{26}{Evaluación de la CNN ante el cambio de dominio. Elaboración propia.}
-\note{Aquí se entrena la CNN con datos del simulador y se cambia el conjunto de prueba. La línea continua representa la evaluación simulada y la discontinua, la clínica. Con treinta y dos ejemplos la exactitud balanceada clínica queda en \TransferCnnLastBA{}. El cambio de dominio afecta tanto al aspecto del trazado como a las etiquetas.}
+
+\note{Aquí se entrena la CNN con datos del simulador y se cambia el conjunto de prueba. La línea continua representa la evaluación simulada y la discontinua, la clínica. Con treinta y dos ejemplos la exactitud balanceada clínica queda en \TransferCnnLastBA{}. El cambio de dominio afecta tanto al aspecto del trazado como a las etiquetas. Créditos visuales: Evaluación de la CNN ante el cambio de dominio. Elaboración propia.}
 \end{frame}}
 
 \expandafter\newcommand\csname Slidea09\endcsname{%
@@ -528,8 +526,8 @@ La matriz de confusión de esta diapositiva es un esquema conceptual sin recuent
 \centering
 \includegraphics[width=257mm]{assets/transfer_ba.pdf}\par
 \includegraphics[width=257mm]{assets/transfer_legend.pdf}\par
-\figurecaption{27}{Exactitud balanceada de las variantes de adaptación. Elaboración propia.}
-\note{Gemma con demostraciones sintéticas aparece en el panel derecho. En la izquierda, la comparación muestra las cuatro variantes de adaptación de la CNN. Usan imágenes clínicas sin sus etiquetas, incluidas las que se evalúan después. CORAL y MMD mejoran algunos puntos frente a ResNet18 con el mismo K. La mejor exactitud balanceada global sigue correspondiendo a la referencia sin adaptación.}
+
+\note{Gemma con demostraciones sintéticas aparece en el panel derecho. En la izquierda, la comparación muestra las cuatro variantes de adaptación de la CNN. Usan imágenes clínicas sin sus etiquetas, incluidas las que se evalúan después. CORAL y MMD mejoran algunos puntos frente a ResNet18 con el mismo K. La mejor exactitud balanceada global sigue correspondiendo a la referencia sin adaptación. Créditos visuales: Exactitud balanceada de las variantes de adaptación. Elaboración propia.}
 \end{frame}}
 
 \expandafter\newcommand\csname Slidea10\endcsname{%
@@ -538,8 +536,8 @@ La matriz de confusión de esta diapositiva es un esquema conceptual sin recuent
 \begin{frame}[c]\hypertarget{a10}{}
 \frametitle{F1 de la clase positiva al cambiar de dominio}
 \fullfigure[108mm]{transfer_f1.pdf}
-\figurecaption{28}{F1 de la clase positiva ante el cambio de dominio. Elaboración propia.}
-\note{El panel de F1 permite examinar la detección de positivos al cambiar de dominio. El rendimiento sigue siendo bajo en la clasificación clínica, tanto con las variantes de adaptación como con las demostraciones simuladas de Gemma. Esto ayuda a interpretar una especificidad alta cuando se predice casi siempre la clase negativa.}
+
+\note{El panel de F1 permite examinar la detección de positivos al cambiar de dominio. El rendimiento sigue siendo bajo en la clasificación clínica, tanto con las variantes de adaptación como con las demostraciones simuladas de Gemma. Esto ayuda a interpretar una especificidad alta cuando se predice casi siempre la clase negativa. Créditos visuales: F1 de la clase positiva ante el cambio de dominio. Elaboración propia.}
 \end{frame}}
 
 \expandafter\newcommand\csname Slideescenario_clinico\endcsname{%
@@ -572,8 +570,8 @@ La matriz de confusión de esta diapositiva es un esquema conceptual sin recuent
 \end{column}
 \end{columns}
 \takeaway{Con \(K=32\), la exactitud balanceada es \RealVlmBA{} para Gemma y \RealCnnLastBA{} para la CNN en selección balanceada.}
-\figurecaption{29}{Exactitud balanceada y F1 con ejemplos clínicos del HUCA. Elaboración propia.}
-\note{En el tercer escenario, Gemma recibe demostraciones del HUCA y ResNet18 se entrena con imágenes del mismo conjunto. El paciente de prueba queda reservado en ambos casos. A la izquierda vemos la exactitud balanceada. A la derecha se muestra F1 para la clase positiva. F1 baja cuando el modelo deja casos positivos sin detectar o cuando da demasiadas falsas alarmas. Sin demostraciones, Gemma no resulta capaz de identificar positivos en la evaluación realizada. Con dos o cuatro ejemplos, la mejor CNN conserva una ligera ventaja. Desde ocho ejemplos, Gemma con selección balanceada obtiene mejores resultados. Con treinta y dos alcanza una exactitud balanceada de \RealVlmBA{}, frente a \RealCnnLastBA{} de la CNN balanceada, y un F1 de \RealVlmFone{}. La comparación se refiere a esta muestra y a las configuraciones evaluadas.}
+
+\note{En el tercer escenario, Gemma recibe demostraciones del HUCA y ResNet18 se entrena con imágenes del mismo conjunto. El paciente de prueba queda reservado en ambos casos. A la izquierda vemos la exactitud balanceada. A la derecha se muestra F1 para la clase positiva. F1 baja cuando el modelo deja casos positivos sin detectar o cuando da demasiadas falsas alarmas. Sin demostraciones, Gemma no resulta capaz de identificar positivos en la evaluación realizada. Con dos o cuatro ejemplos, la mejor CNN conserva una ligera ventaja. Desde ocho ejemplos, Gemma con selección balanceada obtiene mejores resultados. Con treinta y dos alcanza una exactitud balanceada de \RealVlmBA{}, frente a \RealCnnLastBA{} de la CNN balanceada, y un F1 de \RealVlmFone{}. La comparación se refiere a esta muestra y a las configuraciones evaluadas. Créditos visuales: Exactitud balanceada y F1 con ejemplos clínicos del HUCA. Elaboración propia.}
 \end{frame}}
 
 \expandafter\newcommand\csname Slidep14\endcsname{%
@@ -582,8 +580,8 @@ La matriz de confusión de esta diapositiva es un esquema conceptual sin recuent
 \begin{frame}[c]\hypertarget{p14}{}
 \frametitle{Matrices de confusión en la evaluación clínica}
 \fullfigure[108mm]{clinical_cnn_vs_gemma_confusions.pdf}
-\figurecaption{30}{Matrices de confusión en la evaluación clínica. Elaboración propia.}
-\note{Las matrices muestran las mejores configuraciones balanceadas de cada método. A la izquierda, Gemma utiliza treinta y dos demostraciones. A la derecha, ResNet18 utiliza dieciséis ejemplos de entrenamiento. Gemma obtiene una sensibilidad de \RealVlmSens{} y una especificidad de \RealVlmSpec{}. Esto deja sin identificar alrededor de una cuarta parte de los positivos. Las matrices se normalizan por clase real y agregan tres evaluaciones de los mismos pacientes.}
+
+\note{Las matrices muestran las mejores configuraciones balanceadas de cada método. A la izquierda, Gemma utiliza treinta y dos demostraciones. A la derecha, ResNet18 utiliza dieciséis ejemplos de entrenamiento. Gemma obtiene una sensibilidad de \RealVlmSens{} y una especificidad de \RealVlmSpec{}. Esto deja sin identificar alrededor de una cuarta parte de los positivos. Las matrices se normalizan por clase real y agregan tres evaluaciones de los mismos pacientes. Créditos visuales: Matrices de confusión en la evaluación clínica. Elaboración propia.}
 \end{frame}}
 
 \expandafter\newcommand\csname Slidep16\endcsname{%
@@ -655,12 +653,12 @@ La matriz de confusión de esta diapositiva es un esquema conceptual sin recuent
 \end{column}
 \end{columns}
 \vspace{5mm}
-\figurecaption{31}{Fotografía: \href{https://commons.wikimedia.org/wiki/File:25._Hospital_Universitario_Central_de_Asturias_(36104132056).jpg}{vicenmiranda, CC BY 2.0, recorte}. Esquema precordial: \href{https://commons.wikimedia.org/wiki/File:Precordial_Leads.svg}{Twisp, dominio público. V1 resaltada}.}
+
 \note{Las limitaciones se concentran en la procedencia de la muestra y en la representación de entrada. La evaluación clínica utiliza \HucaPatients{} pacientes del Hospital Universitario Central de Asturias. Aunque permite comparar los métodos dentro de esta cohorte, su tamaño y la escasez de ejemplos positivos limitan la variedad de trazados y etiquetas observada. Todos los pacientes proceden del mismo hospital. No se ha validado el rendimiento en una cohorte externa. Por tanto, estos resultados no establecen la generalización a otros hospitales o poblaciones.
 
 La entrada es un trazado renderizado de un latido central de la derivación precordial V1. No se utiliza el registro temporal completo ni la información conjunta de las doce derivaciones. Esta selección reduce la información disponible y acota el alcance del experimento a esa representación. La ilustración muestra la disposición de las derivaciones precordiales y destaca V1. No representa un paciente ni un resultado del estudio.
 
-La fotografía del HUCA es de vicenmiranda, publicada en Wikimedia Commons con licencia CC BY 2.0. Se recorta para la composición. El esquema anatómico es de Twisp y está en dominio público. En la adaptación se elimina el fondo azul y se resalta V1 con la paleta de la defensa, conservando la disposición anatómica. Las fuentes y licencias se conservan en la documentación de los recursos visuales. La adaptación de dominio y la ampliación de datos se abordan en la diapositiva de trabajo futuro.}
+La fotografía del HUCA es de vicenmiranda, publicada en Wikimedia Commons con licencia CC BY 2.0. Se recorta para la composición. El esquema anatómico es de Twisp y está en dominio público. En la adaptación se elimina el fondo azul y se resalta V1 con la paleta de la defensa, conservando la disposición anatómica. Las fuentes y licencias se conservan en la documentación de los recursos visuales. La adaptación de dominio y la ampliación de datos se abordan en la diapositiva de trabajo futuro. Créditos visuales: Fotografía: \href{https://commons.wikimedia.org/wiki/File:25._Hospital_Universitario_Central_de_Asturias_(36104132056).jpg}{vicenmiranda, CC BY 2.0, recorte}. Esquema precordial: \href{https://commons.wikimedia.org/wiki/File:Precordial_Leads.svg}{Twisp, dominio público. V1 resaltada}.}
 \end{frame}}
 
 \expandafter\newcommand\csname Slidefuturo\endcsname{%

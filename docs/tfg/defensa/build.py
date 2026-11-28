@@ -14,7 +14,6 @@ import csv
 import hashlib
 import json
 import os
-import re
 import shutil
 import subprocess
 import zipfile
@@ -192,17 +191,9 @@ def generate_sources() -> None:
     full = [slide["id"] for slide in data if slide["section"] == "main"]
     support = [slide["id"] for slide in data if slide["section"] == "appendix"]
     sections = []
-    figure_number = 0
-
-    def number_figure(_match: re.Match) -> str:
-        nonlocal figure_number
-        figure_number += 1
-        return rf"\figurecaption{{{figure_number}}}{{"
-
     for slide in data:
         label = slide["id"]
         body = slide["latex"]
-        body = re.sub(r"\\figurecaption\{", number_figure, body)
         notes = slide["notes"]
         navigation = [
             rf"\hyperlink{{{target}}}{{{caption}}}"

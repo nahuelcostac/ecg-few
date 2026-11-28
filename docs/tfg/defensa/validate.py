@@ -102,11 +102,16 @@ def main() -> None:
     assert "Volver al cierre" not in combined
     assert "Figura 3.4 de la memoria" not in combined
     assert all(";" not in slide["notes"] for slide in slides)
-    figure_numbers = [int(n) for n in re.findall(r"Figura\s+(\d+)\.", combined)]
-    assert sorted(set(figure_numbers)) == list(range(1, max(figure_numbers) + 1))
+    assert not re.search(r"Figura\s+\d+\.", combined)
+    assert all(r"\figurecaption" not in slide["latex"] for slide in slides)
     for index, (slide, text) in enumerate(zip(slides, texts, strict=True), 1):
         if slide["id"] not in {"p01", "p02", "cierre"} and not slide.get("plain"):
-            assert re.search(rf"Alejandro Morís Lara\s+{index}\s*$", text), slide["id"]
+            page = document[index - 1]
+            footer = page.get_textpage().get_text_bounded(
+                0, 0, page.get_width(), page.get_height() * 0.05
+            )
+            assert "Alejandro Morís Lara" in footer, slide["id"]
+            assert re.search(rf"\b{index}\s*$", footer), slide["id"]
     assert "Referencias" not in texts[route.index("cierre")]
     for number in ("0,761", "0,498"):
         assert number in combined, number

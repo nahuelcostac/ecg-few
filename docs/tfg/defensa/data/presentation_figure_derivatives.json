@@ -25,12 +25,12 @@
         "sha256": "caaefe624321076019bcbf9726abfcd497528af6d32bf4e527138f5672f5ba36"
       }
     ],
-    "method": "Equal-width vector PDF crops with symmetric artwork bounds, so each panel is centered over its count and caption."
+    "method": "Equal-width vector PDF crops with symmetric artwork bounds, so each panel is centered over its count."
   },
   "icl": {
     "file": "assets/icl_general_dong2024.pdf",
     "method": "Graphic-only SVG-to-PDF export with outlined text, preserving the visible adapted figure and removing hidden article text outside the crop",
-    "source_credit": "Dong et al. (2024), retained in the numbered caption",
+    "source_credit": "Dong et al. (2024), retained in speaker notes and visual attribution records",
     "sha256": "145f27d4c7294073219bb739ac92150bfa43f2295884a160ed78d47f4d31f151"
   },
   "gradcam": {
@@ -47,5 +47,10 @@
     "stroke": "#93C47D",
     "scope": "Embedded CNN and VLM/ICL test-sample headers now match HUCA and evaluation. Text and token colors are retained for contrast.",
     "sha256": "07d60a0b0b6d8d08b1e28e6674541ee5ca95982832a01004b74fcea688468ad9"
+  },
+  "captions": {
+    "visible_figure_captions": false,
+    "attribution_location": "Speaker notes, reference slides and visual attribution records",
+    "scope": "Figure numbers and descriptive captions removed from every slide image at the author's request. Panel titles, legends and dataset counts are preserved."
   }
 }
