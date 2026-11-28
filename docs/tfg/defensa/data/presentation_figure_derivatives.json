@@ -58,5 +58,11 @@
     "data": "data/metrics_illustration.json",
     "kind": "Quantitative vector pictogram array using the downloaded Health Icons Person graphic, with hypothetical counts. Source and license recorded in data/metrics_illustration.json.",
     "sha256": "48da8ef9dcf3382a8f879facaf3552fa9a11fd051e80e9f782d2b7c5324ab1c4"
+  },
+  "clinical_confusion_labels": {
+    "file": "assets/clinical_cnn_vs_gemma_confusions.pdf",
+    "source_sha256_before_label_edit": "afff10b2348b94cdc2b12755d92656d708525303c2571acb98bfbbb9d4b2acc2",
+    "edit": "Expand both Sens. labels to Sensibilidad (recall), retaining all numerical text, matrix cells, color scales and plot geometry.",
+    "sha256": "14eb782f8b099827aff764547cd4dd46fe90e4ce839b935a3efa4717da2bf86e"
   }
 }
