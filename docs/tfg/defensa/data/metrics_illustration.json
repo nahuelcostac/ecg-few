@@ -1,0 +1,30 @@
+{
+  "purpose": "Hypothetical illustration of accuracy under class imbalance, not a thesis result or an estimate of disease prevalence",
+  "total": 100,
+  "negative": 90,
+  "positive": 10,
+  "prediction": "Always negative",
+  "confusion": {
+    "tn": 90,
+    "tp": 0,
+    "fp": 0,
+    "fn": 10
+  },
+  "accuracy": 0.9,
+  "sensitivity": 0.0,
+  "specificity": 1.0,
+  "balanced_accuracy": 0.5,
+  "positive_class_f1": 0.0,
+  "chart": {
+    "file": "assets/metrics_imbalance_example.pdf",
+    "kind": "Vector quantitative dot array, one dot per hypothetical observation",
+    "gray_dots": 90,
+    "red_dots": 10,
+    "sha256": "01203a1e225ef805408e482a2a44797105b07103a2db426945e83286d7c52e6e"
+  },
+  "sources": [
+    "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.balanced_accuracy_score.html",
+    "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.f1_score.html",
+    "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.recall_score.html"
+  ]
+}

@@ -209,7 +209,7 @@ def generate_sources() -> None:
             navigation.append(rf"\hyperlink{{{origin}}}{{{caption}}}")
         footer = r"\quad ".join(navigation) or "Defensa del TFG"
         plain = label in {"p01", "p02", "cierre"} or slide.get("plain", False)
-        prefix = "[plain]" if plain else "[c]"
+        prefix = "[plain]" if plain else ("[t]" if slide.get("top_aligned") else "[c]")
         sections.append(
             r"\expandafter\newcommand\csname Slide"
             + slide["id"]

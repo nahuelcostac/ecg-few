@@ -75,8 +75,9 @@
 \expandafter\newcommand\csname Slideobjetivos\endcsname{%
 \renewcommand{\defenseblock}{Introducción}
 \renewcommand{\defensenav}{Defensa del TFG}
-\begin{frame}[c]\hypertarget{objetivos}{}
+\begin{frame}[t]\hypertarget{objetivos}{}
 \frametitle{Propuesta y objetivos del TFG}
+\vspace{7mm}
 {\fontsize{20}{27}\selectfont\color{UOGreen} Apoyar el triaje de ECG sospechosos.\par}
 \vspace{8mm}
 {\fontsize{25}{34}\selectfont
@@ -89,8 +90,9 @@
 \expandafter\newcommand\csname Slideindice\endcsname{%
 \renewcommand{\defenseblock}{Introducción}
 \renewcommand{\defensenav}{Defensa del TFG}
-\begin{frame}[c]\hypertarget{indice}{}
+\begin{frame}[t]\hypertarget{indice}{}
 \frametitle{Estructura de la exposición}
+\vspace{7mm}
 {\fontsize{25}{34}\selectfont
 \hyperlink{antecedentes}{1. Estado del arte y fundamentos}\par\vspace{7mm}
 \hyperlink{p05}{2. Datos, simulación e implementación}\par\vspace{7mm}
@@ -365,54 +367,46 @@
 \renewcommand{\defensenav}{Defensa del TFG}
 \begin{frame}[c]\hypertarget{metricas}{}
 \frametitle{Métricas de evaluación}
-\begin{columns}[T,onlytextwidth]
-\begin{column}{.53\textwidth}
-{\fontsize{17}{23}\selectfont
-\setlength{\tabcolsep}{3mm}
-\renewcommand{\arraystretch}{1.1}
-\begin{tabular}{@{}p{25mm}p{52mm}p{52mm}@{}}
-& \multicolumn{2}{c}{\textcolor{UOGray}{Predicción del modelo}}\\[2mm]
-& \centering Positivo & \centering Negativo\tabularnewline[3mm]
-\textcolor{UOGray}{Positivo real}
-& \cellcolor{UOGreen!12}\rule{0pt}{12mm}{\fontsize{27}{32}\selectfont\color{UOGreen} VP}\par\vspace{2mm}Positivo detectado\par\vspace{5mm}
-& \cellcolor{ScenarioRed!12}\rule{0pt}{12mm}{\fontsize{27}{32}\selectfont\color{ScenarioRed} FN}\par\vspace{2mm}Caso omitido\par\vspace{5mm}\tabularnewline[2mm]
-\textcolor{UOGray}{Negativo real}
-& \cellcolor{ScenarioRed!12}\rule{0pt}{12mm}{\fontsize{27}{32}\selectfont\color{ScenarioRed} FP}\par\vspace{2mm}Falsa alarma\par\vspace{5mm}
-& \cellcolor{UOGreen!12}\rule{0pt}{12mm}{\fontsize{27}{32}\selectfont\color{UOGreen} VN}\par\vspace{2mm}Negativo descartado\par\vspace{5mm}\tabularnewline
-\end{tabular}\par}
-\end{column}
-\begin{column}{.41\textwidth}
-{\fontsize{27}{34}\selectfont\color{UOGreen} BA\enspace {\fontsize{19}{26}\selectfont Exactitud balanceada}\par}
-\vspace{3mm}
-{\fontsize{22}{29}\selectfont Cada clase pesa un 50\%.\par}
-\vspace{3mm}
-{\fontsize{16}{23}\selectfont Sensibilidad: positivos detectados.\\Especificidad: negativos descartados.\par}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.47\textwidth}\centering
+{\fontsize{14}{19}\selectfont\color{UOGray} Ejemplo ilustrativo\par}
 \vspace{2mm}
-{\fontsize{16}{23}\selectfont La clase mayoritaria no domina.\par}
-\vspace{7mm}
-{\fontsize{27}{34}\selectfont\color{UOGreen} F1\enspace {\fontsize{19}{26}\selectfont Clase positiva}\par}
+{\fontsize{21}{28}\selectfont Si todo se predice negativo\par}
 \vspace{3mm}
-{\fontsize{21}{28}\selectfont Combina sensibilidad y precisión.\par}
-\vspace{3mm}
-{\fontsize{16}{23}\selectfont Precisión: aciertos entre los señalados.\par}
+\includegraphics[width=131mm]{assets/metrics_imbalance_example.pdf}\par
+\vspace{2mm}
+{\fontsize{17}{24}\selectfont\textcolor{UOGray}{90 negativos}\qquad\textcolor{ScenarioRed}{10 positivos}\par}
+\vspace{5mm}
+{\fontsize{34}{41}\selectfont 90\,\%\enspace{\fontsize{21}{28}\selectfont de exactitud}\par}
+\vspace{2mm}
+{\fontsize{21}{28}\selectfont\color{ScenarioRed} 0 de 10 positivos detectados\par}
+\end{column}
+\begin{column}{.45\textwidth}
+{\fontsize{30}{37}\selectfont\color{UOGreen} BA\enspace{\fontsize{21}{28}\selectfont Exactitud balanceada}\par}
+\vspace{4mm}
+{\fontsize{23}{30}\selectfont Cada clase pesa un 50\,\%.\par}
+\vspace{13mm}
+{\fontsize{30}{37}\selectfont\color{UOGreen} F1\enspace{\fontsize{21}{28}\selectfont Clase positiva}\par}
+\vspace{4mm}
+{\fontsize{23}{30}\selectfont Combina precisión y sensibilidad.\par}
 \end{column}
 \end{columns}
-\vspace{6mm}
-{\color{UOLine}\hrule height0.5pt}
-\vspace{4mm}
-{\fontsize{18}{25}\selectfont\color{UOGreen} Triaje\enspace {\color{UOInk} Reducir casos omitidos y controlar las falsas alarmas.}\par}
+\vspace{10mm}
+\centering
+{\fontsize{26}{33}\selectfont\color{UOGreen} Triaje:\enspace{\color{UOInk} priorizar la sensibilidad}\par}
+\vspace{3mm}
+{\fontsize{20}{27}\selectfont Reducir casos omitidos, vigilando las falsas alarmas.\par}
+\note{En este estudio interesa evaluar bien una clase positiva que resulta difícil reunir y etiquetar. Si predominan los negativos, una exactitud global alta puede ocultar que se estén omitiendo positivos. El ejemplo de la diapositiva es deliberadamente ilustrativo: 90 negativos y 10 positivos, con todas las predicciones negativas. Así se obtiene un 90 % de exactitud, pero no se detecta ninguno de los diez positivos. Los puntos son observaciones hipotéticas, no pacientes del HUCA ni una estimación de la prevalencia de Brugada.
 
-\note{La exactitud global puede parecer alta si predominan los negativos y el modelo casi siempre predice esa clase. La exactitud balanceada promedia sensibilidad y especificidad, por lo que cada clase pesa lo mismo aunque sus tamaños difieran. La sensibilidad es la proporción de positivos de referencia que se detectan. Un falso negativo es un positivo de referencia que el modelo clasifica como negativo. La especificidad es la proporción de negativos de referencia que se descartan. Un falso positivo es un negativo que se señala como positivo.
+La exactitud balanceada promedia la sensibilidad y la especificidad. En una tarea binaria, cada clase pesa un 50 %, aunque sus tamaños difieran. Por eso la minoritaria gana peso relativo respecto a la exactitud global, sin que se le asigne más de la mitad del total. En el ejemplo, la sensibilidad es cero y la especificidad es uno, así que la BA es 0,5.
 
-F1 se calcula para la clase positiva y es la media armónica de precisión y sensibilidad. La precisión indica cuántos de los casos señalados son positivos según la referencia. F1 disminuye cuando se acumulan falsos positivos o falsos negativos, pero no incluye los verdaderos negativos y no asigna por sí sola un mayor coste clínico a omitir un caso. Tampoco la exactitud balanceada expresa la utilidad clínica de los errores: da el mismo peso a la sensibilidad y la especificidad, no un coste asistencial acordado.
+F1 se calcula para la clase positiva y combina precisión y sensibilidad mediante su media armónica. La sensibilidad mide qué proporción de los positivos de referencia se detecta. La precisión mide qué proporción de los casos señalados es positiva según la referencia. La especificidad mide qué proporción de los negativos se descarta. Las fórmulas son sensibilidad = VP/(VP+FN), especificidad = VN/(VN+FP), precisión = VP/(VP+FP), BA = (sensibilidad+especificidad)/2 y F1 = 2VP/(2VP+FP+FN). F1 no incluye los verdaderos negativos y no da por sí sola más coste clínico a los falsos negativos.
 
-Como posible apoyo al triaje, interesa reducir los falsos negativos para no dejar casos sospechosos sin priorizar, controlando a la vez los falsos positivos porque aumentan las revisiones. La importancia relativa de los errores depende del uso y debe acordarse con especialistas y validarse. Una BA o una F1 altas no bastan para afirmar que el sistema puede descartar pacientes. Por eso se presentan también sensibilidad, especificidad y matrices de confusión. Esta explicación no modifica umbrales ni el protocolo experimental.
+Para un posible apoyo al triaje, la prioridad que se plantea es reducir los casos positivos omitidos y, por tanto, prestar especial atención a la sensibilidad. A la vez hay que vigilar las falsas alarmas, porque aumentan las revisiones. Esta prioridad de uso se distingue de la definición matemática de BA y F1, que no asignan por sí solas ese coste asistencial. El equilibrio necesita acordarse con especialistas y validarse. No se modifican aquí los umbrales ni el protocolo de los experimentos, y esta intención de triaje no demuestra que el sistema esté validado para descartar pacientes.
 
-En la evaluación del HUCA, positivo se refiere a la etiqueta clínica empleada. En el simulador, la clase derivada procede de las reglas morfológicas QRS/ST. Son objetivos de anotación distintos y no se convierten en diagnósticos clínicos intercambiables. Las fórmulas son las mismas para cada tarea binaria, pero se interpretan respecto a su propia referencia.
+En el HUCA, positivo se refiere a la etiqueta clínica empleada. En el simulador, la clase derivada procede de las reglas morfológicas QRS/ST. Las métricas se interpretan respecto a la referencia de cada tarea.
 
-Fuentes: \href{https://scikit-learn.org/stable/modules/generated/sklearn.metrics.balanced_accuracy_score.html}{scikit-learn: exactitud balanceada}. \href{https://scikit-learn.org/stable/modules/generated/sklearn.metrics.f1_score.html}{F1}. \href{https://scikit-learn.org/stable/modules/generated/sklearn.metrics.recall_score.html}{sensibilidad o recall}. \href{https://scikit-learn.org/stable/modules/generated/sklearn.metrics.precision_score.html}{precisión}.
-
-La matriz de confusión de esta diapositiva es un esquema conceptual sin recuentos, no un resultado experimental. Las filas son la etiqueta de referencia y las columnas la predicción. La diagonal representa los aciertos. Las celdas fuera de la diagonal distinguen casos omitidos y falsas alarmas. BA equivale a la media de sensibilidad y especificidad. Al dar un cincuenta por ciento a cada clase, aumenta el peso relativo de la minoritaria respecto a la exactitud global. F1 equivale a dos veces VP dividido entre dos veces VP más FP más FN. Combina precisión y sensibilidad mediante su media armónica. Las fórmulas se conservan en las notas para dejar la diapositiva como apoyo visual. Créditos visuales: Matriz de confusión conceptual y métricas binarias. Elaboración propia. Definiciones de scikit-learn.}
+Fuentes: \href{https://scikit-learn.org/stable/modules/generated/sklearn.metrics.balanced_accuracy_score.html}{scikit-learn: exactitud balanceada}. \href{https://scikit-learn.org/stable/modules/generated/sklearn.metrics.f1_score.html}{F1}. \href{https://scikit-learn.org/stable/modules/generated/sklearn.metrics.recall_score.html}{sensibilidad o recall}. \href{https://scikit-learn.org/stable/modules/generated/sklearn.metrics.precision_score.html}{precisión}. Créditos visuales: ejemplo cuantitativo conceptual y gráfico vectorial de elaboración propia.}
 \end{frame}}
 
 \expandafter\newcommand\csname Slideescenario_simulador\endcsname{%

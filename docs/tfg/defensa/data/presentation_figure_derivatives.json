@@ -52,5 +52,11 @@
     "visible_figure_captions": false,
     "attribution_location": "Speaker notes, reference slides and visual attribution records",
     "scope": "Figure numbers and descriptive captions removed from every slide image at the author's request. Panel titles, legends and dataset counts are preserved."
+  },
+  "metrics_illustration": {
+    "file": "assets/metrics_imbalance_example.pdf",
+    "data": "data/metrics_illustration.json",
+    "kind": "Quantitative vector dot array with hypothetical counts, not a canonical experimental result",
+    "sha256": "01203a1e225ef805408e482a2a44797105b07103a2db426945e83286d7c52e6e"
   }
 }

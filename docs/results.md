@@ -163,3 +163,7 @@ The defense implementation figures `docs/tfg/defensa/assets/vlm_icl_context_wind
 To update the public summary, obtain explicit authorization for any replacement final campaign, read its aggregate CSVs, update the selected figures and this provenance record together, and check the README values against those CSVs. Never select a campaign by file modification time or combine older/provisional outputs with these results.
 
 The archived `tfg_figures/results/comparison_simulator_ba_by_k.png` was not selected: its CNN series differs from the canonical aggregate CSV. The separate canonical CNN and VLM plots above agree with their aggregate sources. The archived figure and the full canonical campaign remain untouched.
+
+### Defense metrics illustration
+
+The metrics slide uses an explicitly hypothetical dot array with 90 negatives and 10 positives. Predicting every observation as negative gives 90% overall accuracy, zero sensitivity and balanced accuracy of 0.5. These are teaching-example calculations, not results from the final campaign or estimates of clinical prevalence. [Illustration data and source definitions](tfg/defensa/data/metrics_illustration.json) record the assumptions, arithmetic and vector-chart checksum. The slide distinguishes equal class weight in BA, positive-class F1, and the proposed triage priority of reducing missed positives while monitoring false alarms. Experimental thresholds and protocols are unchanged.
