@@ -17,10 +17,22 @@
   "positive_class_f1": 0.0,
   "chart": {
     "file": "assets/metrics_imbalance_example.pdf",
-    "kind": "Vector quantitative dot array, one dot per hypothetical observation",
-    "gray_dots": 90,
-    "red_dots": 10,
-    "sha256": "01203a1e225ef805408e482a2a44797105b07103a2db426945e83286d7c52e6e"
+    "kind": "Vector patient pictogram array using a downloaded Health Icons Person graphic, one silhouette per hypothetical observation",
+    "gray_silhouettes": 90,
+    "red_silhouettes": 10,
+    "sha256": "48da8ef9dcf3382a8f879facaf3552fa9a11fd051e80e9f782d2b7c5324ab1c4",
+    "icon": {
+      "file": "assets/referencias_visuales/healthicons_person.svg",
+      "name": "Person (filled)",
+      "author": "Health Icons contributors",
+      "page": "https://healthicons.org/icon/filled/people/man",
+      "source": "https://raw.githubusercontent.com/resolvetosavelives/healthicons/main/public/icons/svg/filled/people/man.svg",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "local_license": "assets/referencias_visuales/healthicons_LICENSE.txt",
+      "adaptation": "Repeated in a quantitative pictogram array, recolored gray and red. Original paths retained.",
+      "sha256": "da740e49bdf537c6f2c5ab3163935cb8de6e49e97cc5ead13c36ac8165a6b92d"
+    }
   },
   "sources": [
     "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.balanced_accuracy_score.html",

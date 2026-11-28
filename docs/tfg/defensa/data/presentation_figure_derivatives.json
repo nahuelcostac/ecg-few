@@ -56,7 +56,7 @@
   "metrics_illustration": {
     "file": "assets/metrics_imbalance_example.pdf",
     "data": "data/metrics_illustration.json",
-    "kind": "Quantitative vector dot array with hypothetical counts, not a canonical experimental result",
-    "sha256": "01203a1e225ef805408e482a2a44797105b07103a2db426945e83286d7c52e6e"
+    "kind": "Quantitative vector pictogram array using the downloaded Health Icons Person graphic, with hypothetical counts. Source and license recorded in data/metrics_illustration.json.",
+    "sha256": "48da8ef9dcf3382a8f879facaf3552fa9a11fd051e80e9f782d2b7c5324ab1c4"
   }
 }

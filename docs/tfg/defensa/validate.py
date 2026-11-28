@@ -137,7 +137,8 @@ def main() -> None:
     assert route[route.index("p09") + 1] == "metricas"
     metrics_text = " ".join(texts[route.index("metricas")].split())
     assert all(label in metrics_text for label in ("Exactitud balanceada", "Clase positiva", "precisión y sensibilidad", "Triaje"))
-    assert all(label in metrics_text for label in ("Cada clase pesa un 50", "Ejemplo ilustrativo", "90 negativos", "10 positivos", "0 de 10 positivos detectados", "priorizar la sensibilidad", "casos omitidos", "falsas alarmas"))
+    assert all(label in metrics_text for label in ("Cada clase pesa un 50", "90 negativos", "10 positivos", "0 de 10 positivos detectados", "priorizar la sensibilidad", "casos omitidos", "falsas alarmas"))
+    assert "Ejemplo ilustrativo" not in metrics_text
     assert {slide["id"] for slide in slides if slide.get("top_aligned")} == {"objetivos", "indice"}
     limitations = " ".join(texts[route.index("p15")].split())
     assert all(label in limitations for label in ("Limitaciones del estudio", "Muestra de un único hospital", "317 pacientes", "Un latido de la derivación V1", "precordial"))

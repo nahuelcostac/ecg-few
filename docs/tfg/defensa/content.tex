@@ -369,8 +369,6 @@
 \frametitle{Métricas de evaluación}
 \begin{columns}[c,onlytextwidth]
 \begin{column}{.47\textwidth}\centering
-{\fontsize{14}{19}\selectfont\color{UOGray} Ejemplo ilustrativo\par}
-\vspace{2mm}
 {\fontsize{21}{28}\selectfont Si todo se predice negativo\par}
 \vspace{3mm}
 \includegraphics[width=131mm]{assets/metrics_imbalance_example.pdf}\par
@@ -396,7 +394,7 @@
 {\fontsize{26}{33}\selectfont\color{UOGreen} Triaje:\enspace{\color{UOInk} priorizar la sensibilidad}\par}
 \vspace{3mm}
 {\fontsize{20}{27}\selectfont Reducir casos omitidos, vigilando las falsas alarmas.\par}
-\note{En este estudio interesa evaluar bien una clase positiva que resulta difícil reunir y etiquetar. Si predominan los negativos, una exactitud global alta puede ocultar que se estén omitiendo positivos. El ejemplo de la diapositiva es deliberadamente ilustrativo: 90 negativos y 10 positivos, con todas las predicciones negativas. Así se obtiene un 90 % de exactitud, pero no se detecta ninguno de los diez positivos. Los puntos son observaciones hipotéticas, no pacientes del HUCA ni una estimación de la prevalencia de Brugada.
+\note{En este estudio interesa evaluar bien una clase positiva que resulta difícil reunir y etiquetar. Si predominan los negativos, una exactitud global alta puede ocultar que se estén omitiendo positivos. El ejemplo de la diapositiva es deliberadamente ilustrativo: 90 negativos y 10 positivos, con todas las predicciones negativas. Así se obtiene un 90 % de exactitud, pero no se detecta ninguno de los diez positivos. Las siluetas representan observaciones hipotéticas, no pacientes del HUCA ni una estimación de la prevalencia de Brugada.
 
 La exactitud balanceada promedia la sensibilidad y la especificidad. En una tarea binaria, cada clase pesa un 50 %, aunque sus tamaños difieran. Por eso la minoritaria gana peso relativo respecto a la exactitud global, sin que se le asigne más de la mitad del total. En el ejemplo, la sensibilidad es cero y la especificidad es uno, así que la BA es 0,5.
 
@@ -406,7 +404,7 @@ Para un posible apoyo al triaje, la prioridad que se plantea es reducir los caso
 
 En el HUCA, positivo se refiere a la etiqueta clínica empleada. En el simulador, la clase derivada procede de las reglas morfológicas QRS/ST. Las métricas se interpretan respecto a la referencia de cada tarea.
 
-Fuentes: \href{https://scikit-learn.org/stable/modules/generated/sklearn.metrics.balanced_accuracy_score.html}{scikit-learn: exactitud balanceada}. \href{https://scikit-learn.org/stable/modules/generated/sklearn.metrics.f1_score.html}{F1}. \href{https://scikit-learn.org/stable/modules/generated/sklearn.metrics.recall_score.html}{sensibilidad o recall}. \href{https://scikit-learn.org/stable/modules/generated/sklearn.metrics.precision_score.html}{precisión}. Créditos visuales: ejemplo cuantitativo conceptual y gráfico vectorial de elaboración propia.}
+Fuentes: \href{https://scikit-learn.org/stable/modules/generated/sklearn.metrics.balanced_accuracy_score.html}{scikit-learn: exactitud balanceada}. \href{https://scikit-learn.org/stable/modules/generated/sklearn.metrics.f1_score.html}{F1}. \href{https://scikit-learn.org/stable/modules/generated/sklearn.metrics.recall_score.html}{sensibilidad o recall}. \href{https://scikit-learn.org/stable/modules/generated/sklearn.metrics.precision_score.html}{precisión}. Créditos visuales: pictograma Person de \href{https://healthicons.org/icon/filled/people/man}{Health Icons}, CC0. Se repite y recolorea en gris y rojo para representar 90 negativos y 10 positivos. El original vectorial y su licencia se conservan en los recursos de la presentación.}
 \end{frame}}
 
 \expandafter\newcommand\csname Slideescenario_simulador\endcsname{%
