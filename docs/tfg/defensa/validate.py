@@ -49,13 +49,13 @@ def main() -> None:
     inventory = json.loads((HERE / "inventario_figuras.json").read_text(encoding="utf-8"))
     slides = json.loads((HERE / "slides.json").read_text(encoding="utf-8"))
     expected_main = (
-        "p01 problema p02 a03 objetivos indice antecedentes latido p03 a15 cnn_concepto p05 p06 a04 huca p04 p08 p07 a06 escenarios p09 metricas escenario_simulador p10 a07 escenario_transferencia a11 antecedente_dominio p11 a09 a10 escenario_clinico p13 p14 p16 p15 futuro cierre"
+        "p01 problema p02 a03 objetivos indice antecedentes latido p03 a15 cnn_concepto p05 p06 a04 huca p04 p08 p07 a06 escenarios p09 metricas escenario_simulador p10 a07 escenario_transferencia a11 p11 antecedente_dominio a09 a10 gemma_transfer_confusiones escenario_clinico p13 icl_contexto_clinico p14 p16 p15 futuro cierre"
     ).split()
     main_slides = [slide for slide in slides if slide["section"] == "main"]
     assert [slide["id"] for slide in main_slides] == expected_main
-    assert len(slides) == len({slide["id"] for slide in slides}) == 47
-    assert sum(slide["seconds"] for slide in main_slides) == 1070
-    assert len(inventory["scientific_figures"]) == 21
+    assert len(slides) == len({slide["id"] for slide in slides}) == 49
+    assert sum(slide["seconds"] for slide in main_slides) == 1120
+    assert len(inventory["scientific_figures"]) == 23
     assert all(slide["id"] not in {"a05", "p12"} for slide in slides)
     diagram = ET.parse(HERE / "assets/fig_pipeline_experimental.drawio")
     labels = {
@@ -119,6 +119,24 @@ def main() -> None:
             assert sha(canonical / source["path"]) == source["sha256"]
             canonical_checked += 1
 
+    evidence = json.loads((HERE / "data/transfer_evidence.json").read_text(encoding="utf-8"))
+    for source in evidence["sources"].values():
+        original = ROOT / source["path"]
+        if original.is_file():
+            assert sha(original) == source["sha256"]
+        snapshot_source = next(
+            value for value in snapshot["files"].values()
+            if value["sha256"] == source["sha256"]
+        )
+        assert all(row in snapshot_source["rows"] for row in source["rows"])
+    for name, figure in evidence["figures"].items():
+        assert sha(HERE / "assets" / name) == figure["sha256"]
+    transfer_rows = {int(row["k"]): row for row in evidence["sources"]["vlm_transfer"]["rows"]}
+    assert all(int(transfer_rows[k]["tp"]) == int(transfer_rows[k]["fp"]) == 0 for k in (2, 4))
+    row = transfer_rows[32]
+    assert [int(row[key]) for key in ("tn", "fp", "fn", "tp")] == [591, 12, 333, 15]
+    assert abs(float(row["sensitivity_mean"]) - 15 / 348) < 1e-12
+
     stem = "Defensa_TFG"
     path = HERE / (stem + ".pdf")
     document = pdfium.PdfDocument(str(path))
@@ -129,6 +147,9 @@ def main() -> None:
         for fragment in slide.get("prompt_fragments", []):
             assert "".join(fragment["text"].split()) in "".join(text.split()), slide["id"]
     combined = "\n".join(texts)
+    assert "HUCA, contexto HUCA" not in texts[route.index("a11")]
+    assert "HUCA, contexto HUCA" in texts[route.index("icl_contexto_clinico")]
+    assert "4,3" in texts[route.index("gemma_transfer_confusiones")]
     assert ";" not in combined
     assert "Alejandro Moris Lara" not in combined
     assert "Alejandro Morís Lara" in combined

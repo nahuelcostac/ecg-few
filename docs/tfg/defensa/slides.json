@@ -316,18 +316,31 @@
     "seconds": 5,
     "latex": "\\scenariofocus{Cambio de dominio}{Simulador}{HUCA}",
     "notes": "En el segundo escenario se mantienen los ejemplos simulados y se evalúa en el HUCA.",
-    "transition": "Veamos primero cómo cambia el rendimiento del ICL según el origen de las demostraciones."
+    "transition": "Empezamos por el ICL con ejemplos del simulador y selección estándar."
   },
   {
     "id": "a11",
     "title": "Cambio de dominio en ICL con selección estándar",
     "seconds": 20,
     "figures": [
-      "domain_gap_icl_context_ba_by_k.pdf"
+      "icl_simulator_context_standard.pdf"
     ],
-    "latex": "\\centering\n\\definecolor{ICLSynthetic}{HTML}{2E7D32}\n\\definecolor{ICLClinical}{HTML}{75B978}\n\\definecolor{ICLTransfer}{HTML}{666666}\n{\\fontsize{14}{19}\\selectfont\n\\begin{tikzpicture}[baseline=-.5ex]\\draw[ICLSynthetic,line width=1.15pt] (0,0)--(.65,0);\\fill[ICLSynthetic] (.325,0) circle[radius=1.3pt];\\end{tikzpicture}\\enspace Simulador \\quad\n\\begin{tikzpicture}[baseline=-.5ex]\\draw[ICLClinical,dashed,line width=1.15pt] (0,0)--(.65,0);\\fill[ICLClinical] (.325,0) circle[radius=1.3pt];\\end{tikzpicture}\\enspace HUCA, contexto HUCA \\quad\n\\begin{tikzpicture}[baseline=-.5ex]\\draw[ICLTransfer,dotted,line width=1.15pt] (0,0)--(.65,0);\\fill[ICLTransfer] (.325,0) circle[radius=1.3pt];\\end{tikzpicture}\\enspace HUCA, contexto del simulador\\par}\n\\vspace{3mm}\n\\includegraphics[width=245mm]{assets/context_standard.pdf}\\par\n\\includegraphics[width=245mm]{assets/context_xaxis.pdf}\\par\n",
-    "notes": "Con selección estándar, se compara el efecto del origen de las demostraciones. Las consultas clínicas se benefician de ejemplos del HUCA, mientras que las demostraciones simuladas aportan poco al clasificar los registros clínicos. Créditos visuales: Efecto del origen de los ejemplos con selección estándar. Elaboración propia.",
-    "transition": "Para interpretar el cambio de dominio y las variantes de la CNN, introducimos la adaptación de dominio.",
+    "latex": "\\fullfigure[108mm]{icl_simulator_context_standard.pdf}\n",
+    "notes": "Gemma 4 mantiene fijos sus pesos y recibe ejemplos del simulador QRS/ST con selección estándar. Se muestran únicamente las curvas Simulador y HUCA, contexto del simulador. En el simulador se evalúan rasgos morfológicos y en el HUCA la referencia clínica por paciente. Esta diferencia de anotación se suma al cambio de aspecto del trazado. La curva HUCA, contexto HUCA se reserva al bloque de evaluación clínica. Las barras representan la desviación entre tres semillas. Fuente: \\url{outputs/final_results_tfg/loocv/vlm_simulator_qrs/vlm_summary_by_model_condition_k.csv} y \\url{outputs/final_results_tfg/loocv/vlm/vlm_summary_by_model_condition_k.csv}. Selección: google/gemma-4-E4B-it, condition=estandar, K=2,4,8,16,32. Créditos visuales: elaboración propia a partir de agregados canónicos.",
+    "transition": "Comparamos ahora con la CNN entrenada en el simulador y evaluada en el HUCA.",
+    "section": "main",
+    "block": "Resultados 2/3 \\enspace Simulador \\(\\rightarrow\\) HUCA"
+  },
+  {
+    "id": "p11",
+    "title": "CNN entrenada en el simulador y evaluada en el HUCA",
+    "seconds": 35,
+    "figures": [
+      "domain_gap_cnn_ba_by_k.pdf"
+    ],
+    "latex": "\\fullfigure[108mm]{domain_gap_cnn_ba_by_k.pdf}\n",
+    "notes": "Aquí se entrena la CNN con datos del simulador y se cambia el conjunto de prueba. La línea continua representa la evaluación simulada y la discontinua, la clínica. Con treinta y dos ejemplos la exactitud balanceada clínica queda en \\TransferCnnLastBA{}. El cambio de dominio afecta tanto al aspecto del trazado como a las etiquetas. Créditos visuales: Evaluación de la CNN ante el cambio de dominio. Elaboración propia.",
+    "transition": "Antes de examinar las variantes de la CNN, introducimos la adaptación de dominio.",
     "section": "main",
     "block": "Resultados 2/3 \\enspace Simulador \\(\\rightarrow\\) HUCA"
   },
@@ -340,20 +353,7 @@
     "section": "main",
     "latex": "\\centering\n\\includegraphics[width=260mm,height=104mm,keepaspectratio]{assets/referencias_visuales/tarmac_domain.png}\\par\n\\vspace{2mm}\n{\\fontsize{18}{24}\\selectfont Simulador \\(\\rightarrow\\) HUCA\\par}\n",
     "notes": "La ilustración muestra qué significa entrenar con imágenes de un origen y evaluar con imágenes de otro. Aquí pasamos de latidos simulados a registros del HUCA. Cambian el aspecto del trazado y la etiqueta evaluada: primero se describen rasgos de un latido y después se clasifica al paciente. En la CNN se probó incorporar imágenes del HUCA sin sus etiquetas para reducir la diferencia visual. Créditos visuales: \\href{https://www.tarmacview.com/es/glossary/domain-adaptation/}{Fuente de la ilustración: TarmacView, glosario de adaptación de dominio.}",
-    "transition": "Veamos qué ocurre para ResNet18 al entrenar con el simulador y probar sobre el HUCA."
-  },
-  {
-    "id": "p11",
-    "title": "CNN entrenada en el simulador y evaluada en el HUCA",
-    "seconds": 35,
-    "figures": [
-      "domain_gap_cnn_ba_by_k.pdf"
-    ],
-    "latex": "\\fullfigure[108mm]{domain_gap_cnn_ba_by_k.pdf}\n",
-    "notes": "Aquí se entrena la CNN con datos del simulador y se cambia el conjunto de prueba. La línea continua representa la evaluación simulada y la discontinua, la clínica. Con treinta y dos ejemplos la exactitud balanceada clínica queda en \\TransferCnnLastBA{}. El cambio de dominio afecta tanto al aspecto del trazado como a las etiquetas. Créditos visuales: Evaluación de la CNN ante el cambio de dominio. Elaboración propia.",
-    "transition": "Las variantes de adaptación intentan reducir esa pérdida de rendimiento.",
-    "section": "main",
-    "block": "Resultados 2/3 \\enspace Simulador \\(\\rightarrow\\) HUCA"
+    "transition": "Veamos los resultados de los métodos de adaptación de dominio."
   },
   {
     "id": "a09",
@@ -376,10 +376,23 @@
       "transfer_controls_synthetic_to_real_summary.pdf"
     ],
     "latex": "\\fullfigure[108mm]{transfer_f1.pdf}\n",
-    "notes": "El panel de F1 permite examinar la detección de positivos al cambiar de dominio. El rendimiento sigue siendo bajo en la clasificación clínica, tanto con las variantes de adaptación como con las demostraciones simuladas de Gemma. Esto ayuda a interpretar una especificidad alta cuando se predice casi siempre la clase negativa. Créditos visuales: F1 de la clase positiva ante el cambio de dominio. Elaboración propia.",
-    "transition": "En el último escenario los ejemplos proceden del propio HUCA.",
+    "notes": "El panel de F1 permite examinar la detección de positivos al cambiar de dominio. El rendimiento sigue siendo bajo en la clasificación clínica, tanto con las variantes de adaptación como con las demostraciones simuladas de Gemma. Esto ayuda a interpretar una especificidad alta cuando se predice casi siempre la clase negativa. Créditos visuales: F1 de la clase positiva ante el cambio de dominio. Elaboración propia. Para Gemma con ejemplos del simulador, F1 es cero con K=2 y K=4 en selección estándar. Con K=32, F1 es 0,079 en selección estándar y 0,124 en selección balanceada. No se afirma que todas las configuraciones predigan siempre la clase negativa.",
+    "transition": "Las matrices de confusión de Gemma muestran por qué la sensibilidad es tan baja.",
     "section": "main",
     "block": "Resultados 2/3 \\enspace Simulador \\(\\rightarrow\\) HUCA"
+  },
+  {
+    "id": "gemma_transfer_confusiones",
+    "title": "Gemma: predominio de predicciones negativas",
+    "seconds": 30,
+    "section": "main",
+    "block": "Resultados 2/3 \\enspace Simulador \\(\\rightarrow\\) HUCA",
+    "figures": [
+      "gemma_transfer_standard_confusions.pdf"
+    ],
+    "latex": "\\fullfigure[100mm]{gemma_transfer_standard_confusions.pdf}\n\\takeaway{Con \\(K=4\\), todas las predicciones son negativas. Con \\(K=32\\), la sensibilidad es del 4,3\\,\\%.}\n",
+    "notes": "Gemma 4 se evalúa en el HUCA con demostraciones del simulador y selección estándar. Las matrices se normalizan por clase real. Con K=4, TP=0, FN=348, FP=0 y TN=603: todas las predicciones son negativas. Con K=32, TP=15, FN=333, FP=12 y TN=591: detecta el 4,3 \\% de los positivos y conserva una especificidad del 98,0 \\%. Los recuentos reúnen tres evaluaciones sobre los mismos 317 pacientes, 116 positivos y 201 negativos, no 951 pacientes independientes. Con K=2 también predice todo como negativo. Sin demostraciones, el resultado igualmente es todo negativo, pero corresponde a otra condición, K=0. La ausencia completa de aciertos positivos no se generaliza a K=8,16,32 ni a las demostraciones clínicas. Fuente: \\url{outputs/final_results_tfg/loocv/vlm/vlm_summary_by_model_condition_k.csv}, model=google/gemma-4-E4B-it, condition=estandar, K=4 y K=32. Créditos visuales: elaboración propia a partir de agregados canónicos.",
+    "transition": "Pasamos a la evaluación clínica, donde los ejemplos proceden del propio HUCA."
   },
   {
     "section": "main",
@@ -402,7 +415,20 @@
     ],
     "latex": "\\centering\n\\includegraphics[width=178mm]{assets/clinical_legend.pdf}\\par\n\\begin{columns}[T,onlytextwidth]\n\\begin{column}{.49\\textwidth}\n\\centering\n{\\fontsize{19}{26}\\selectfont Exactitud balanceada\\par}\n\\includegraphics[width=\\linewidth,trim=0 0 0 15bp,clip]{assets/clinical_ba.pdf}\\par\n\\vspace{-1mm}\n\\includegraphics[width=\\linewidth,trim=0 0 0 3bp,clip]{assets/clinical_xaxis.pdf}\\par\n\\end{column}\n\\begin{column}{.49\\textwidth}\n\\centering\n{\\fontsize{19}{26}\\selectfont F1 de la clase positiva\\par}\n\\includegraphics[width=\\linewidth,trim=0 0 0 15bp,clip]{assets/clinical_f1.pdf}\\par\n\\end{column}\n\\end{columns}\n\\takeaway{Con \\(K=32\\), la exactitud balanceada es \\RealVlmBA{} para Gemma y \\RealCnnLastBA{} para la CNN en selección balanceada.}\n",
     "notes": "En el tercer escenario, Gemma recibe demostraciones del HUCA y ResNet18 se entrena con imágenes del mismo conjunto. El paciente de prueba queda reservado en ambos casos. A la izquierda vemos la exactitud balanceada. A la derecha se muestra F1 para la clase positiva. F1 baja cuando el modelo deja casos positivos sin detectar o cuando da demasiadas falsas alarmas. Sin demostraciones, Gemma no resulta capaz de identificar positivos en la evaluación realizada. Con dos o cuatro ejemplos, la mejor CNN conserva una ligera ventaja. Desde ocho ejemplos, Gemma con selección balanceada obtiene mejores resultados. Con treinta y dos alcanza una exactitud balanceada de \\RealVlmBA{}, frente a \\RealCnnLastBA{} de la CNN balanceada, y un F1 de \\RealVlmFone{}. La comparación se refiere a esta muestra y a las configuraciones evaluadas. Créditos visuales: Exactitud balanceada y F1 con ejemplos clínicos del HUCA. Elaboración propia.",
-    "transition": "Las matrices detallan los aciertos y errores por clase.",
+    "transition": "Recuperamos la comparación del ICL con distintos orígenes de las demostraciones.",
+    "section": "main",
+    "block": "Resultados 3/3 \\enspace HUCA \\(\\rightarrow\\) HUCA"
+  },
+  {
+    "id": "icl_contexto_clinico",
+    "title": "ICL con ejemplos del HUCA: contraste de contextos",
+    "seconds": 20,
+    "figures": [
+      "domain_gap_icl_context_ba_by_k.pdf"
+    ],
+    "latex": "\\centering\n\\definecolor{ICLSynthetic}{HTML}{2E7D32}\n\\definecolor{ICLClinical}{HTML}{75B978}\n\\definecolor{ICLTransfer}{HTML}{666666}\n{\\fontsize{14}{19}\\selectfont\n\\begin{tikzpicture}[baseline=-.5ex]\\draw[ICLSynthetic,line width=1.15pt] (0,0)--(.65,0);\\fill[ICLSynthetic] (.325,0) circle[radius=1.3pt];\\end{tikzpicture}\\enspace Simulador \\quad\n\\begin{tikzpicture}[baseline=-.5ex]\\draw[ICLClinical,dashed,line width=1.15pt] (0,0)--(.65,0);\\fill[ICLClinical] (.325,0) circle[radius=1.3pt];\\end{tikzpicture}\\enspace HUCA, contexto HUCA \\quad\n\\begin{tikzpicture}[baseline=-.5ex]\\draw[ICLTransfer,dotted,line width=1.15pt] (0,0)--(.65,0);\\fill[ICLTransfer] (.325,0) circle[radius=1.3pt];\\end{tikzpicture}\\enspace HUCA, contexto del simulador\\par}\n\\vspace{3mm}\n\\includegraphics[width=245mm]{assets/context_standard.pdf}\\par\n\\includegraphics[width=245mm]{assets/context_xaxis.pdf}\\par\n",
+    "notes": "Con selección estándar, se compara el efecto del origen de las demostraciones. Las consultas clínicas se benefician de ejemplos del HUCA, mientras que las demostraciones simuladas aportan poco al clasificar los registros clínicos. Créditos visuales: Efecto del origen de los ejemplos con selección estándar. Elaboración propia. Se recupera ahora la curva HUCA, contexto HUCA, reservada al bloque clínico. La curva del simulador usa anotaciones morfológicas y las curvas HUCA se evalúan contra la referencia clínica por paciente, por lo que también cambia la tarea. Las barras muestran la desviación entre tres semillas, no intervalos de confianza.",
+    "transition": "Las matrices clínicas permiten examinar los errores de cada clase.",
     "section": "main",
     "block": "Resultados 3/3 \\enspace HUCA \\(\\rightarrow\\) HUCA"
   },

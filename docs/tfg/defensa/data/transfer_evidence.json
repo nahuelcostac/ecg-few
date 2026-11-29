@@ -1,0 +1,197 @@
+{
+  "model": "google/gemma-4-E4B-it",
+  "condition": "estandar",
+  "sources": {
+    "vlm_sim": {
+      "path": "outputs/final_results_tfg/loocv/vlm_simulator_qrs/vlm_summary_by_model_condition_k.csv",
+      "sha256": "d7e7718edd48a9c0fd3fa270a6971c024df764eeb1283d238f9855b8c002692e",
+      "rows": [
+        {
+          "balanced_accuracy_mean": "0.4895833333333333",
+          "balanced_accuracy_std": "0.0029462782549439636",
+          "condition": "estandar",
+          "f1_mean": "0.0",
+          "f1_std": "0.0",
+          "fn": "60",
+          "fp": "5",
+          "k": "2",
+          "model": "google/gemma-4-E4B-it",
+          "n_runs": "3",
+          "sensitivity_mean": "0.0",
+          "specificity_mean": "0.9791666666666666",
+          "tn": "235",
+          "tp": "0"
+        },
+        {
+          "balanced_accuracy_mean": "0.53125",
+          "balanced_accuracy_std": "0.03572172541558802",
+          "condition": "estandar",
+          "f1_mean": "0.16441558441558443",
+          "f1_std": "0.06991051151255548",
+          "fn": "54",
+          "fp": "9",
+          "k": "4",
+          "model": "google/gemma-4-E4B-it",
+          "n_runs": "3",
+          "sensitivity_mean": "0.09999999999999999",
+          "specificity_mean": "0.9625",
+          "tn": "231",
+          "tp": "6"
+        },
+        {
+          "balanced_accuracy_mean": "0.6562500000000001",
+          "balanced_accuracy_std": "0.013501543121683045",
+          "condition": "estandar",
+          "f1_mean": "0.4544544544544545",
+          "f1_std": "0.023174848654234696",
+          "fn": "35",
+          "fp": "25",
+          "k": "8",
+          "model": "google/gemma-4-E4B-it",
+          "n_runs": "3",
+          "sensitivity_mean": "0.4166666666666667",
+          "specificity_mean": "0.8958333333333334",
+          "tn": "215",
+          "tp": "25"
+        },
+        {
+          "balanced_accuracy_mean": "0.8395833333333335",
+          "balanced_accuracy_std": "0.0077951195557790665",
+          "condition": "estandar",
+          "f1_mean": "0.7244219195438708",
+          "f1_std": "0.007392491210733512",
+          "fn": "14",
+          "fp": "21",
+          "k": "16",
+          "model": "google/gemma-4-E4B-it",
+          "n_runs": "3",
+          "sensitivity_mean": "0.7666666666666666",
+          "specificity_mean": "0.9125",
+          "tn": "219",
+          "tp": "46"
+        },
+        {
+          "balanced_accuracy_mean": "0.8791666666666665",
+          "balanced_accuracy_std": "0.007795119555779017",
+          "condition": "estandar",
+          "f1_mean": "0.781304250674642",
+          "f1_std": "0.007359065703427178",
+          "fn": "10",
+          "fp": "18",
+          "k": "32",
+          "model": "google/gemma-4-E4B-it",
+          "n_runs": "3",
+          "sensitivity_mean": "0.8333333333333334",
+          "specificity_mean": "0.9249999999999999",
+          "tn": "222",
+          "tp": "50"
+        }
+      ]
+    },
+    "vlm_transfer": {
+      "path": "outputs/final_results_tfg/loocv/vlm/vlm_summary_by_model_condition_k.csv",
+      "sha256": "e74c4792b78dce090be97624bada83a6ed0e0a14ac058976579df6320d58c403",
+      "rows": [
+        {
+          "balanced_accuracy_mean": "0.5",
+          "balanced_accuracy_std": "0.0",
+          "condition": "estandar",
+          "f1_mean": "0.0",
+          "f1_std": "0.0",
+          "fn": "348",
+          "fp": "0",
+          "k": "2",
+          "model": "google/gemma-4-E4B-it",
+          "n_runs": "3",
+          "sensitivity_mean": "0.0",
+          "specificity_mean": "1.0",
+          "tn": "603",
+          "tp": "0"
+        },
+        {
+          "balanced_accuracy_mean": "0.5",
+          "balanced_accuracy_std": "0.0",
+          "condition": "estandar",
+          "f1_mean": "0.0",
+          "f1_std": "0.0",
+          "fn": "348",
+          "fp": "0",
+          "k": "4",
+          "model": "google/gemma-4-E4B-it",
+          "n_runs": "3",
+          "sensitivity_mean": "0.0",
+          "specificity_mean": "1.0",
+          "tn": "603",
+          "tp": "0"
+        },
+        {
+          "balanced_accuracy_mean": "0.5055255332532739",
+          "balanced_accuracy_std": "0.007091017901225016",
+          "condition": "estandar",
+          "f1_mean": "0.027736573191118646",
+          "f1_std": "0.028021057900491884",
+          "fn": "343",
+          "fp": "2",
+          "k": "8",
+          "model": "google/gemma-4-E4B-it",
+          "n_runs": "3",
+          "sensitivity_mean": "0.014367816091954025",
+          "specificity_mean": "0.9966832504145936",
+          "tn": "601",
+          "tp": "5"
+        },
+        {
+          "balanced_accuracy_mean": "0.5075127237376337",
+          "balanced_accuracy_std": "0.016424270238258754",
+          "condition": "estandar",
+          "f1_mean": "0.05858820492966834",
+          "f1_std": "0.05230287189616614",
+          "fn": "337",
+          "fp": "10",
+          "k": "16",
+          "model": "google/gemma-4-E4B-it",
+          "n_runs": "3",
+          "sensitivity_mean": "0.03160919540229885",
+          "specificity_mean": "0.9834162520729685",
+          "tn": "593",
+          "tp": "11"
+        },
+        {
+          "balanced_accuracy_mean": "0.5116014753817121",
+          "balanced_accuracy_std": "0.004362467358020693",
+          "condition": "estandar",
+          "f1_mean": "0.0794422854081945",
+          "f1_std": "0.024408500939280035",
+          "fn": "333",
+          "fp": "12",
+          "k": "32",
+          "model": "google/gemma-4-E4B-it",
+          "n_runs": "3",
+          "sensitivity_mean": "0.04310344827586207",
+          "specificity_mean": "0.9800995024875622",
+          "tn": "591",
+          "tp": "15"
+        }
+      ]
+    }
+  },
+  "figures": {
+    "icl_simulator_context_standard.pdf": {
+      "series": [
+        "vlm_sim",
+        "vlm_transfer"
+      ],
+      "sha256": "94539b26d63ab238db1b147d5d3852b06cb346acb77583b645e8483474f2e484"
+    },
+    "gemma_transfer_standard_confusions.pdf": {
+      "source": "vlm_transfer",
+      "k": [
+        4,
+        32
+      ],
+      "normalization": "Percent within each reference class, using pooled counts",
+      "repeated_cohort": "Three evaluations of the same 317 patients, not 951 patients",
+      "sha256": "64c471d65bd270060c7dd06084d83c4f195d81738aecd3c35fc7b5cb95e76750"
+    }
+  }
+}

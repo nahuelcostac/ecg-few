@@ -64,5 +64,13 @@
     "source_sha256_before_label_edit": "afff10b2348b94cdc2b12755d92656d708525303c2571acb98bfbbb9d4b2acc2",
     "edit": "Expand both Sens. labels to Sensibilidad (recall), retaining all numerical text, matrix cells, color scales and plot geometry.",
     "sha256": "14eb782f8b099827aff764547cd4dd46fe90e4ce839b935a3efa4717da2bf86e"
+  },
+  "transfer_evidence": {
+    "figures": [
+      "assets/icl_simulator_context_standard.pdf",
+      "assets/gemma_transfer_standard_confusions.pdf"
+    ],
+    "provenance": "data/transfer_evidence.json",
+    "method": "Vector scientific figures from the preserved canonical aggregate snapshot. The first ICL plot excludes the clinical-demonstration series, which is retained in the clinical block. Confusions use standard simulator demonstrations at K=4 and K=32, normalized by reference class."
   }
 }

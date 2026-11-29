@@ -44,6 +44,7 @@ try {
       .replace(/\\href\{([^{}]+)\}\{([^{}]+)\}/g, "$2 ($1)")
       .replace(/\\url\{([^{}]+)\}/g, "$1")
       .replaceAll("\\texttt{\\{lead\\}}", "{lead}")
+      .replaceAll("\\%", "%")
       .replaceAll("\\_", "_");
   }
 

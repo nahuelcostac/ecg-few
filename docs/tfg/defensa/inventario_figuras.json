@@ -18,7 +18,7 @@
         "p14"
       ],
       "pages_18min": [
-        34
+        36
       ],
       "format": "vector PDF"
     },
@@ -29,7 +29,7 @@
         "p13"
       ],
       "pages_18min": [
-        33
+        34
       ],
       "format": "vector PDF"
     },
@@ -106,7 +106,7 @@
         "p11"
       ],
       "pages_18min": [
-        29
+        28
       ],
       "format": "vector PDF"
     },
@@ -114,10 +114,10 @@
       "file": "assets/domain_gap_icl_context_ba_by_k.pdf",
       "sha256": "c3c45553d5e1c8135b0bb4cc68b5714b726d3cc825b07d7c60061c5b376c1c3e",
       "slides": [
-        "a11"
+        "icl_contexto_clinico"
       ],
       "pages_18min": [
-        27
+        35
       ],
       "format": "vector PDF"
     },
@@ -188,6 +188,17 @@
       "format": "vector PDF"
     },
     {
+      "file": "assets/gemma_transfer_standard_confusions.pdf",
+      "sha256": "64c471d65bd270060c7dd06084d83c4f195d81738aecd3c35fc7b5cb95e76750",
+      "slides": [
+        "gemma_transfer_confusiones"
+      ],
+      "pages_18min": [
+        32
+      ],
+      "format": "vector PDF"
+    },
+    {
       "file": "assets/icl_general_dong2024.pdf",
       "sha256": "145f27d4c7294073219bb739ac92150bfa43f2295884a160ed78d47f4d31f151",
       "slides": [
@@ -197,6 +208,17 @@
         4
       ],
       "format": "PDF with raster elements"
+    },
+    {
+      "file": "assets/icl_simulator_context_standard.pdf",
+      "sha256": "94539b26d63ab238db1b147d5d3852b06cb346acb77583b645e8483474f2e484",
+      "slides": [
+        "a11"
+      ],
+      "pages_18min": [
+        27
+      ],
+      "format": "vector PDF"
     },
     {
       "file": "assets/transfer_controls_synthetic_to_real_summary.pdf",
@@ -234,9 +256,9 @@
       "format": "vector PDF"
     }
   ],
-  "unique_count": 21,
+  "unique_count": 23,
   "main_slide_count": {
-    "18min": 38
+    "18min": 40
   },
   "routes": {
     "18min": [
@@ -267,12 +289,14 @@
       "a07",
       "escenario_transferencia",
       "a11",
-      "antecedente_dominio",
       "p11",
+      "antecedente_dominio",
       "a09",
       "a10",
+      "gemma_transfer_confusiones",
       "escenario_clinico",
       "p13",
+      "icl_contexto_clinico",
       "p14",
       "p16",
       "p15",
@@ -453,16 +477,16 @@
       "seconds": 20
     },
     {
-      "slide": "antecedente_dominio",
-      "title": "Adaptación de dominio",
-      "block": "Resultados 2/3 \\enspace Simulador \\(\\rightarrow\\) HUCA",
-      "seconds": 20
-    },
-    {
       "slide": "p11",
       "title": "CNN entrenada en el simulador y evaluada en el HUCA",
       "block": "Resultados 2/3 \\enspace Simulador \\(\\rightarrow\\) HUCA",
       "seconds": 35
+    },
+    {
+      "slide": "antecedente_dominio",
+      "title": "Adaptación de dominio",
+      "block": "Resultados 2/3 \\enspace Simulador \\(\\rightarrow\\) HUCA",
+      "seconds": 20
     },
     {
       "slide": "a09",
@@ -477,6 +501,12 @@
       "seconds": 30
     },
     {
+      "slide": "gemma_transfer_confusiones",
+      "title": "Gemma: predominio de predicciones negativas",
+      "block": "Resultados 2/3 \\enspace Simulador \\(\\rightarrow\\) HUCA",
+      "seconds": 30
+    },
+    {
       "slide": "escenario_clinico",
       "title": "Evaluación clínica",
       "block": "Resultados",
@@ -487,6 +517,12 @@
       "title": "Demostraciones y entrenamiento con ejemplos del HUCA",
       "block": "Resultados 3/3 \\enspace HUCA \\(\\rightarrow\\) HUCA",
       "seconds": 70
+    },
+    {
+      "slide": "icl_contexto_clinico",
+      "title": "ICL con ejemplos del HUCA: contraste de contextos",
+      "block": "Resultados 3/3 \\enspace HUCA \\(\\rightarrow\\) HUCA",
+      "seconds": 20
     },
     {
       "slide": "p14",
