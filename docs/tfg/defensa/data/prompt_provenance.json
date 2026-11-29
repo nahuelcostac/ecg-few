@@ -1,5 +1,5 @@
 {
-  "description": "Literal experimental prompt templates reproduced after the budget. Only line wrapping and pagination change. The lead placeholder is replaced with V1 at runtime.",
+  "description": "Literal experimental prompt templates reproduced at the very end of the deck, after the budget and references. Only line wrapping and pagination change. The lead placeholder is replaced with V1 at runtime.",
   "sources": [
     {
       "path": "src/ecg_few/prompts/templates/system/qrs_huca.md",

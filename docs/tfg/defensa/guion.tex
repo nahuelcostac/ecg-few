@@ -13,7 +13,7 @@
 \begin{center}{\LARGE Guion para la defensa del TFG}\par\medskip
 {\large\ThesisTitle}\par\medskip\AuthorName\par Noviembre de 2026\end{center}
 \section*{Preparación y duración}
-La defensa contiene 38 diapositivas principales para un ensayo de 17 minutos y 50 segundos, una diapositiva de presupuesto como apoyo después del cierre, 6 diapositivas con los prompts experimentales y dos páginas de referencias.
+La defensa contiene 38 diapositivas principales para un ensayo de 17 minutos y 50 segundos, una diapositiva de presupuesto como apoyo después del cierre, dos páginas de referencias y 6 diapositivas con los prompts experimentales al final.
 
 La apertura relaciona la escasez de positivos con la representación visual y presenta el aprendizaje en contexto antes de los objetivos. Después del estado del arte se explica el latido y se sitúan los aspectos éticos. Tras las implementaciones se presentan los tres escenarios y el protocolo por paciente. Una diapositiva de transición abre cada bloque de resultados.
 
@@ -338,7 +338,7 @@ La continuación empieza por revisar las etiquetas con especialistas y ampliar l
 
 Gracias por su atención. Quedo a disposición del tribunal para las preguntas.
 
-\clearpage\section*{Presupuesto, prompts, referencias y preguntas previsibles}
+\clearpage\section*{Presupuesto, referencias, prompts y preguntas previsibles}
 \Needspace{7\baselineskip}\subsection*{Presupuesto aproximado}
 El presupuesto valora de forma aproximada el personal y los recursos del estudio. La estructura sigue la sección 6.2, página 72, del TFG de Nahuel Costa Cortez de 2019, sin reutilizar sus precios históricos. Las dedicaciones y tarifas del personal son hipótesis de cálculo. Se mantienen trescientas horas de investigación a veinte euros, cuarenta horas de tutoría a cincuenta euros y diez horas de asesoramiento clínico a sesenta euros.
 
@@ -353,6 +353,12 @@ Los tiempos canónicos se conservan: ocho coma treinta y cuatro horas acumuladas
 Se mantienen ciento cincuenta euros de amortización del ordenador y treinta euros de almacenamiento. La RTX ya se considera dentro del ordenador, de modo que no se vuelve a amortizar en el cómputo. El software libre no añade licencias. El subtotal es ocho mil ochocientos treinta y dos euros. El diez por ciento de imprevistos, redondeado a euros completos, es ochocientos ochenta y tres euros. El total estimado es nueve mil setecientos quince euros, aproximadamente nueve mil setecientos. Los datos fueron cedidos y no se incluye una nueva adquisición ni una validación clínica prospectiva.
 
 Fuentes: \href{https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/a100/pdf/nvidia-a100-datasheet-us-nvidia-1758950-r4-web.pdf}{NVIDIA, ficha A100}. \href{https://www.nvidia.com/en-au/geforce/graphics-cards/30-series/rtx-3060-3060ti/}{NVIDIA, especificaciones RTX 3060}. \href{https://www.hydragpu.com/nvidia-a100-80gb-refurbished.html}{HydraGPU, referencia de reposición}. \href{https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Electricity_price_statistics}{Eurostat, contexto de precios eléctricos}. Las hipótesis y cálculos están en la documentación de presupuesto del repositorio.
+
+\Needspace{7\baselineskip}\subsection*{Referencias clínicas y estado del arte}
+Las referencias de contexto respaldan la motivación clínica y la procedencia de los datos y trazados. Los antecedentes corresponden al análisis de señales, el análisis de imágenes, el cambio de dominio y el aprendizaje con pocos ejemplos. Los créditos y las licencias de las imágenes publicadas se detallan en el proyecto LaTeX. \href{https://doi.org/10.1371/journal.pdig.0001222}{Saleh et al. (2026).} El crédito de TarmacView figura junto a la ilustración de adaptación.
+
+\Needspace{7\baselineskip}\subsection*{Referencias de métodos y métricas}
+Estas fuentes identifican los métodos que aparecen en el desarrollo o los resultados, junto a la ficha del modelo y la definición de F1. Los valores experimentales proceden de los agregados canónicos del proyecto.
 
 \Needspace{7\baselineskip}\subsection*{Prompts de sistema}
 Se muestran los dos mensajes de sistema literales. El primero define tres atributos visuales independientes. El segundo define una referencia de investigación para triaje de Brugada, sin diagnóstico autónomo. Los prompts se conservan en inglés. Fuentes: plantillas system/qrs\_huca.md y system/clinical\_brugada\_huca.md de src/ecg\_few/prompts/templates/. En cada petición, el mensaje de sistema precede a K demostraciones etiquetadas, cuando las hay, y a la consulta nueva. K es el número de ejemplos etiquetados del contexto. Cada demostración intercala un mensaje de usuario con imagen y tarea y un mensaje de asistente con la etiqueta JSON de referencia. La consulta final no incluye su etiqueta. La entrada experimental es un trazado renderizado del latido central de V1. Los pesos de Gemma permanecen fijos. La CNN no utiliza estos prompts.
@@ -371,12 +377,6 @@ Parte 1 de dos del mismo prompt clínico, reproducida literalmente. Fuente: \url
 
 \Needspace{7\baselineskip}\subsection*{Prompt clínico (2/2)}
 Parte 2 de dos del mismo prompt clínico, reproducida literalmente. Fuente: \url{src/ecg_few/prompts/templates/clinical/brugada_patient.md}. El marcador \texttt{\{lead\}} se sustituye por V1. La salida es un único booleano, clinical\_brugada, para la referencia de investigación del paciente. El valor true del bloque JSON es un ejemplo de formato, no una etiqueta impuesta a la consulta. Con K igual a cero se conserva la instrucción y no se añaden demostraciones. Con demostraciones clínicas, se añaden imágenes y etiquetas de pacientes del contexto antes de la consulta. Gemma no dispone del conjunto adicional de ocho pacientes de validación de la CNN. Las marcas de bloque Markdown se conservan como en la plantilla.
-
-\Needspace{7\baselineskip}\subsection*{Referencias clínicas y estado del arte}
-Las referencias de contexto respaldan la motivación clínica y la procedencia de los datos y trazados. Los antecedentes corresponden al análisis de señales, el análisis de imágenes, el cambio de dominio y el aprendizaje con pocos ejemplos. Los créditos y las licencias de las imágenes publicadas se detallan en el proyecto LaTeX. \href{https://doi.org/10.1371/journal.pdig.0001222}{Saleh et al. (2026).} El crédito de TarmacView figura junto a la ilustración de adaptación.
-
-\Needspace{7\baselineskip}\subsection*{Referencias de métodos y métricas}
-Estas fuentes identifican los métodos que aparecen en el desarrollo o los resultados, junto a la ficha del modelo y la definición de F1. Los valores experimentales proceden de los agregados canónicos del proyecto.
 
 \section*{Preguntas que conviene preparar}
 \begin{description}[style=nextline]

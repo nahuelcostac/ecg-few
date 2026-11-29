@@ -75,7 +75,7 @@ def main() -> None:
         "prompt_clinico_1",
         "prompt_clinico_2",
     ]
-    assert route[-10:] == ["cierre", "presupuesto", *prompt_ids, "a13", "a14"]
+    assert route[-10:] == ["cierre", "presupuesto", "a13", "a14", *prompt_ids]
     prompt_provenance = json.loads(
         (HERE / "data/prompt_provenance.json").read_text(encoding="utf-8")
     )

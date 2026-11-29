@@ -755,6 +755,70 @@ Se mantienen ciento cincuenta euros de amortización del ordenador y treinta eur
 Fuentes: \href{https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/a100/pdf/nvidia-a100-datasheet-us-nvidia-1758950-r4-web.pdf}{NVIDIA, ficha A100}. \href{https://www.nvidia.com/en-au/geforce/graphics-cards/30-series/rtx-3060-3060ti/}{NVIDIA, especificaciones RTX 3060}. \href{https://www.hydragpu.com/nvidia-a100-80gb-refurbished.html}{HydraGPU, referencia de reposición}. \href{https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Electricity_price_statistics}{Eurostat, contexto de precios eléctricos}. Las hipótesis y cálculos están en la documentación de presupuesto del repositorio.}
 \end{frame}}
 
+\expandafter\newcommand\csname Slidea13\endcsname{%
+\renewcommand{\defenseblock}{Referencias}
+\renewcommand{\defensenav}{Defensa del TFG}
+\begin{frame}[c]\hypertarget{a13}{}
+\frametitle{Referencias clínicas y estado del arte}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+{\fontsize{22}{29}\selectfont\color{UOGreen} Contexto clínico y datos\par}
+\vspace{4mm}
+{\fontsize{16}{22}\selectfont\raggedright
+\href{https://www.who.int/en/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds)}{OMS. Mortalidad cardiovascular mundial.}\par\vspace{2mm}
+\href{https://doi.org/10.1093/eurheartj/ehac262}{Zeppenfeld et al. (2022). Guías ESC y Brugada.}\par\vspace{2mm}
+\href{https://doi.org/10.1161/CIRCULATIONAHA.106.180200}{Kligfield et al. (2007). ECG de doce derivaciones.}\par\vspace{2mm}
+\href{https://doi.org/10.1161/CIRCULATIONAHA.108.191095}{Surawicz et al. (2009). Bloqueos de rama.}\par\vspace{2mm}
+\href{https://physionet.org/content/brugada-huca/1.0.0/}{Costa Cortez y García Iglesias (2026). Brugada-HUCA.}\par\vspace{2mm}
+\href{https://doi.org/10.1038/s41597-020-0495-6}{Wagner et al. (2020). Conjunto PTB-XL.}\par\vspace{2mm}
+\href{https://commons.wikimedia.org/wiki/File:Brugada_syndrome_type1_example4_(CardioNetworks_ECGpedia).png}{ECGpedia} y \href{https://doi.org/10.1186/1750-1172-1-35}{Napolitano y Priori (2006). Ejemplos de patrones de Brugada.}\par}
+\end{column}
+\begin{column}{.48\textwidth}
+{\fontsize{22}{29}\selectfont\color{UOGreen} Antecedentes\par}
+\vspace{4mm}
+{\fontsize{16}{22}\selectfont\raggedright
+\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC7145824/}{Ribeiro et al. (2020). Clasificación de señales de ECG.}\par\vspace{2mm}
+\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC8948243/}{Sangha et al. (2022). Clasificación de imágenes de ECG.}\par\vspace{2mm}
+\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC10462630/}{Gliner et al. (2023). Adaptación a fotos de ECG.}\par\vspace{2mm}
+\href{https://portalinvestigacion.uniovi.es/documentos/697e9dda4f95b66d0e7b373a?lang=en}{Camba et al. (2026). ICL para imágenes de ECG.}\par\vspace{2mm}
+\href{https://pubmed.ncbi.nlm.nih.gov/42330857/}{Costa et al. (2026). VLM y ECG con pocos ejemplos.}\par\vspace{2mm}
+\href{https://doi.org/10.1371/journal.pdig.0001222}{Saleh et al. (2026). Clasificación de Brugada con pocos datos.}\par}
+\end{column}
+\end{columns}
+\note{Las referencias de contexto respaldan la motivación clínica y la procedencia de los datos y trazados. Los antecedentes corresponden al análisis de señales, el análisis de imágenes, el cambio de dominio y el aprendizaje con pocos ejemplos. Los créditos y las licencias de las imágenes publicadas se detallan en el proyecto LaTeX. \href{https://doi.org/10.1371/journal.pdig.0001222}{Saleh et al. (2026).} El crédito de TarmacView figura junto a la ilustración de adaptación.}
+\end{frame}}
+
+\expandafter\newcommand\csname Slidea14\endcsname{%
+\renewcommand{\defenseblock}{Referencias}
+\renewcommand{\defensenav}{Defensa del TFG}
+\begin{frame}[c]\hypertarget{a14}{}
+\frametitle{Referencias de métodos y métricas}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+{\fontsize{22}{29}\selectfont\color{UOGreen} Simulador y modelos\par}
+\vspace{4mm}
+{\fontsize{16}{22}\selectfont\raggedright
+\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC3148951/}{Sayadi et al. (2010). Generación de ECG con gaussianas.}\par\vspace{2mm}
+\href{https://openaccess.thecvf.com/content_cvpr_2016/html/He_Deep_Residual_Learning_CVPR_2016_paper.html}{He et al. (2016). Redes residuales.}\par\vspace{2mm}
+\href{https://doi.org/10.1109/ICCV.2017.74}{Selvaraju et al. (2017). Grad-CAM.}\par\vspace{2mm}
+\href{https://aclanthology.org/2024.emnlp-main.64/}{Dong et al. (2024). Aprendizaje en contexto.}\par\vspace{2mm}
+\href{https://ai.google.dev/gemma/docs/core/model_card_4}{Google DeepMind. Ficha de Gemma 4.}\par}
+\end{column}
+\begin{column}{.48\textwidth}
+{\fontsize{22}{29}\selectfont\color{UOGreen} Adaptación y evaluación\par}
+\vspace{4mm}
+{\fontsize{16}{22}\selectfont\raggedright
+\href{https://proceedings.mlr.press/v119/chen20j.html}{Chen et al. (2020). SimCLR y aprendizaje contrastivo.}\par\vspace{2mm}
+\href{https://arxiv.org/abs/1607.01719}{Sun y Saenko (2016). Deep CORAL.}\par\vspace{2mm}
+\href{https://proceedings.mlr.press/v37/long15.html}{Long et al. (2015). Adaptación mediante MMD.}\par\vspace{2mm}
+\href{https://jmlr.org/papers/v17/15-239.html}{Ganin et al. (2016). Adaptación adversarial (DANN).}\par\vspace{2mm}
+\href{https://scikit-learn.org/stable/modules/generated/sklearn.metrics.f1_score.html}{Scikit-learn. Definición de F1 para la clase positiva.}\par\vspace{2mm}
+\href{https://doi.org/10.1038/s41746-026-02551-3}{Liu et al. (2026). Comparación de modelos en ECGBench.}\par}
+\end{column}
+\end{columns}
+\note{Estas fuentes identifican los métodos que aparecen en el desarrollo o los resultados, junto a la ficha del modelo y la definición de F1. Los valores experimentales proceden de los agregados canónicos del proyecto.}
+\end{frame}}
+
 \expandafter\newcommand\csname Slideprompts_sistema\endcsname{%
 \renewcommand{\defenseblock}{Prompts}
 \renewcommand{\defensenav}{Defensa del TFG}
@@ -885,68 +949,4 @@ Return only the requested JSON. Do not include prose, markdown, caveats, a diagn
 \mbox{\textasciigrave{}\textasciigrave{}\textasciigrave{}}\par
 }
 \note{Parte 2 de dos del mismo prompt clínico, reproducida literalmente. Fuente: \url{src/ecg_few/prompts/templates/clinical/brugada_patient.md}. El marcador \texttt{\{lead\}} se sustituye por V1. La salida es un único booleano, clinical\_brugada, para la referencia de investigación del paciente. El valor true del bloque JSON es un ejemplo de formato, no una etiqueta impuesta a la consulta. Con K igual a cero se conserva la instrucción y no se añaden demostraciones. Con demostraciones clínicas, se añaden imágenes y etiquetas de pacientes del contexto antes de la consulta. Gemma no dispone del conjunto adicional de ocho pacientes de validación de la CNN. Las marcas de bloque Markdown se conservan como en la plantilla.}
-\end{frame}}
-
-\expandafter\newcommand\csname Slidea13\endcsname{%
-\renewcommand{\defenseblock}{Referencias}
-\renewcommand{\defensenav}{Defensa del TFG}
-\begin{frame}[c]\hypertarget{a13}{}
-\frametitle{Referencias clínicas y estado del arte}
-\begin{columns}[T,onlytextwidth]
-\begin{column}{.48\textwidth}
-{\fontsize{22}{29}\selectfont\color{UOGreen} Contexto clínico y datos\par}
-\vspace{4mm}
-{\fontsize{16}{22}\selectfont\raggedright
-\href{https://www.who.int/en/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds)}{OMS. Mortalidad cardiovascular mundial.}\par\vspace{2mm}
-\href{https://doi.org/10.1093/eurheartj/ehac262}{Zeppenfeld et al. (2022). Guías ESC y Brugada.}\par\vspace{2mm}
-\href{https://doi.org/10.1161/CIRCULATIONAHA.106.180200}{Kligfield et al. (2007). ECG de doce derivaciones.}\par\vspace{2mm}
-\href{https://doi.org/10.1161/CIRCULATIONAHA.108.191095}{Surawicz et al. (2009). Bloqueos de rama.}\par\vspace{2mm}
-\href{https://physionet.org/content/brugada-huca/1.0.0/}{Costa Cortez y García Iglesias (2026). Brugada-HUCA.}\par\vspace{2mm}
-\href{https://doi.org/10.1038/s41597-020-0495-6}{Wagner et al. (2020). Conjunto PTB-XL.}\par\vspace{2mm}
-\href{https://commons.wikimedia.org/wiki/File:Brugada_syndrome_type1_example4_(CardioNetworks_ECGpedia).png}{ECGpedia} y \href{https://doi.org/10.1186/1750-1172-1-35}{Napolitano y Priori (2006). Ejemplos de patrones de Brugada.}\par}
-\end{column}
-\begin{column}{.48\textwidth}
-{\fontsize{22}{29}\selectfont\color{UOGreen} Antecedentes\par}
-\vspace{4mm}
-{\fontsize{16}{22}\selectfont\raggedright
-\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC7145824/}{Ribeiro et al. (2020). Clasificación de señales de ECG.}\par\vspace{2mm}
-\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC8948243/}{Sangha et al. (2022). Clasificación de imágenes de ECG.}\par\vspace{2mm}
-\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC10462630/}{Gliner et al. (2023). Adaptación a fotos de ECG.}\par\vspace{2mm}
-\href{https://portalinvestigacion.uniovi.es/documentos/697e9dda4f95b66d0e7b373a?lang=en}{Camba et al. (2026). ICL para imágenes de ECG.}\par\vspace{2mm}
-\href{https://pubmed.ncbi.nlm.nih.gov/42330857/}{Costa et al. (2026). VLM y ECG con pocos ejemplos.}\par\vspace{2mm}
-\href{https://doi.org/10.1371/journal.pdig.0001222}{Saleh et al. (2026). Clasificación de Brugada con pocos datos.}\par}
-\end{column}
-\end{columns}
-\note{Las referencias de contexto respaldan la motivación clínica y la procedencia de los datos y trazados. Los antecedentes corresponden al análisis de señales, el análisis de imágenes, el cambio de dominio y el aprendizaje con pocos ejemplos. Los créditos y las licencias de las imágenes publicadas se detallan en el proyecto LaTeX. \href{https://doi.org/10.1371/journal.pdig.0001222}{Saleh et al. (2026).} El crédito de TarmacView figura junto a la ilustración de adaptación.}
-\end{frame}}
-
-\expandafter\newcommand\csname Slidea14\endcsname{%
-\renewcommand{\defenseblock}{Referencias}
-\renewcommand{\defensenav}{Defensa del TFG}
-\begin{frame}[c]\hypertarget{a14}{}
-\frametitle{Referencias de métodos y métricas}
-\begin{columns}[T,onlytextwidth]
-\begin{column}{.48\textwidth}
-{\fontsize{22}{29}\selectfont\color{UOGreen} Simulador y modelos\par}
-\vspace{4mm}
-{\fontsize{16}{22}\selectfont\raggedright
-\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC3148951/}{Sayadi et al. (2010). Generación de ECG con gaussianas.}\par\vspace{2mm}
-\href{https://openaccess.thecvf.com/content_cvpr_2016/html/He_Deep_Residual_Learning_CVPR_2016_paper.html}{He et al. (2016). Redes residuales.}\par\vspace{2mm}
-\href{https://doi.org/10.1109/ICCV.2017.74}{Selvaraju et al. (2017). Grad-CAM.}\par\vspace{2mm}
-\href{https://aclanthology.org/2024.emnlp-main.64/}{Dong et al. (2024). Aprendizaje en contexto.}\par\vspace{2mm}
-\href{https://ai.google.dev/gemma/docs/core/model_card_4}{Google DeepMind. Ficha de Gemma 4.}\par}
-\end{column}
-\begin{column}{.48\textwidth}
-{\fontsize{22}{29}\selectfont\color{UOGreen} Adaptación y evaluación\par}
-\vspace{4mm}
-{\fontsize{16}{22}\selectfont\raggedright
-\href{https://proceedings.mlr.press/v119/chen20j.html}{Chen et al. (2020). SimCLR y aprendizaje contrastivo.}\par\vspace{2mm}
-\href{https://arxiv.org/abs/1607.01719}{Sun y Saenko (2016). Deep CORAL.}\par\vspace{2mm}
-\href{https://proceedings.mlr.press/v37/long15.html}{Long et al. (2015). Adaptación mediante MMD.}\par\vspace{2mm}
-\href{https://jmlr.org/papers/v17/15-239.html}{Ganin et al. (2016). Adaptación adversarial (DANN).}\par\vspace{2mm}
-\href{https://scikit-learn.org/stable/modules/generated/sklearn.metrics.f1_score.html}{Scikit-learn. Definición de F1 para la clase positiva.}\par\vspace{2mm}
-\href{https://doi.org/10.1038/s41746-026-02551-3}{Liu et al. (2026). Comparación de modelos en ECGBench.}\par}
-\end{column}
-\end{columns}
-\note{Estas fuentes identifican los métodos que aparecen en el desarrollo o los resultados, junto a la ficha del modelo y la definición de F1. Los valores experimentales proceden de los agregados canónicos del proyecto.}
 \end{frame}}
