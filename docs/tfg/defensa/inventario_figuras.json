@@ -117,7 +117,7 @@
         "a11"
       ],
       "pages_18min": [
-        28
+        27
       ],
       "format": "vector PDF"
     },
@@ -266,8 +266,8 @@
       "p10",
       "a07",
       "escenario_transferencia",
-      "antecedente_dominio",
       "a11",
+      "antecedente_dominio",
       "p11",
       "a09",
       "a10",
@@ -447,14 +447,14 @@
       "seconds": 5
     },
     {
-      "slide": "antecedente_dominio",
-      "title": "Adaptación de dominio",
+      "slide": "a11",
+      "title": "Cambio de dominio en ICL con selección estándar",
       "block": "Resultados 2/3 \\enspace Simulador \\(\\rightarrow\\) HUCA",
       "seconds": 20
     },
     {
-      "slide": "a11",
-      "title": "Cambio de dominio en ICL con selección estándar",
+      "slide": "antecedente_dominio",
+      "title": "Adaptación de dominio",
       "block": "Resultados 2/3 \\enspace Simulador \\(\\rightarrow\\) HUCA",
       "seconds": 20
     },

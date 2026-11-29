@@ -316,18 +316,7 @@
     "seconds": 5,
     "latex": "\\scenariofocus{Cambio de dominio}{Simulador}{HUCA}",
     "notes": "En el segundo escenario se mantienen los ejemplos simulados y se evalúa en el HUCA.",
-    "transition": "Para interpretar este escenario, conviene explicar primero el cambio de dominio."
-  },
-  {
-    "id": "antecedente_dominio",
-    "title": "Adaptación de dominio",
-    "block": "Resultados 2/3 \\enspace Simulador \\(\\rightarrow\\) HUCA",
-    "seconds": 20,
-    "figures": [],
-    "section": "main",
-    "latex": "\\centering\n\\includegraphics[width=260mm,height=104mm,keepaspectratio]{assets/referencias_visuales/tarmac_domain.png}\\par\n\\vspace{2mm}\n{\\fontsize{18}{24}\\selectfont Simulador \\(\\rightarrow\\) HUCA\\par}\n",
-    "notes": "La ilustración muestra qué significa entrenar con imágenes de un origen y evaluar con imágenes de otro. Aquí pasamos de latidos simulados a registros del HUCA. Cambian el aspecto del trazado y la etiqueta evaluada: primero se describen rasgos de un latido y después se clasifica al paciente. En la CNN se probó incorporar imágenes del HUCA sin sus etiquetas para reducir la diferencia visual. Créditos visuales: \\href{https://www.tarmacview.com/es/glossary/domain-adaptation/}{Fuente de la ilustración: TarmacView, glosario de adaptación de dominio.}",
-    "transition": "Veamos ahora cómo cambia el rendimiento del ICL según el origen de las demostraciones."
+    "transition": "Veamos primero cómo cambia el rendimiento del ICL según el origen de las demostraciones."
   },
   {
     "id": "a11",
@@ -338,9 +327,20 @@
     ],
     "latex": "\\centering\n\\definecolor{ICLSynthetic}{HTML}{2E7D32}\n\\definecolor{ICLClinical}{HTML}{75B978}\n\\definecolor{ICLTransfer}{HTML}{666666}\n{\\fontsize{14}{19}\\selectfont\n\\begin{tikzpicture}[baseline=-.5ex]\\draw[ICLSynthetic,line width=1.15pt] (0,0)--(.65,0);\\fill[ICLSynthetic] (.325,0) circle[radius=1.3pt];\\end{tikzpicture}\\enspace Simulador \\quad\n\\begin{tikzpicture}[baseline=-.5ex]\\draw[ICLClinical,dashed,line width=1.15pt] (0,0)--(.65,0);\\fill[ICLClinical] (.325,0) circle[radius=1.3pt];\\end{tikzpicture}\\enspace HUCA, contexto HUCA \\quad\n\\begin{tikzpicture}[baseline=-.5ex]\\draw[ICLTransfer,dotted,line width=1.15pt] (0,0)--(.65,0);\\fill[ICLTransfer] (.325,0) circle[radius=1.3pt];\\end{tikzpicture}\\enspace HUCA, contexto del simulador\\par}\n\\vspace{3mm}\n\\includegraphics[width=245mm]{assets/context_standard.pdf}\\par\n\\includegraphics[width=245mm]{assets/context_xaxis.pdf}\\par\n",
     "notes": "Con selección estándar, se compara el efecto del origen de las demostraciones. Las consultas clínicas se benefician de ejemplos del HUCA, mientras que las demostraciones simuladas aportan poco al clasificar los registros clínicos. Créditos visuales: Efecto del origen de los ejemplos con selección estándar. Elaboración propia.",
-    "transition": "Veamos qué ocurre para ResNet18 al entrenar con el simulador y probar sobre el HUCA.",
+    "transition": "Para interpretar el cambio de dominio y las variantes de la CNN, introducimos la adaptación de dominio.",
     "section": "main",
     "block": "Resultados 2/3 \\enspace Simulador \\(\\rightarrow\\) HUCA"
+  },
+  {
+    "id": "antecedente_dominio",
+    "title": "Adaptación de dominio",
+    "block": "Resultados 2/3 \\enspace Simulador \\(\\rightarrow\\) HUCA",
+    "seconds": 20,
+    "figures": [],
+    "section": "main",
+    "latex": "\\centering\n\\includegraphics[width=260mm,height=104mm,keepaspectratio]{assets/referencias_visuales/tarmac_domain.png}\\par\n\\vspace{2mm}\n{\\fontsize{18}{24}\\selectfont Simulador \\(\\rightarrow\\) HUCA\\par}\n",
+    "notes": "La ilustración muestra qué significa entrenar con imágenes de un origen y evaluar con imágenes de otro. Aquí pasamos de latidos simulados a registros del HUCA. Cambian el aspecto del trazado y la etiqueta evaluada: primero se describen rasgos de un latido y después se clasifica al paciente. En la CNN se probó incorporar imágenes del HUCA sin sus etiquetas para reducir la diferencia visual. Créditos visuales: \\href{https://www.tarmacview.com/es/glossary/domain-adaptation/}{Fuente de la ilustración: TarmacView, glosario de adaptación de dominio.}",
+    "transition": "Veamos qué ocurre para ResNet18 al entrenar con el simulador y probar sobre el HUCA."
   },
   {
     "id": "p11",

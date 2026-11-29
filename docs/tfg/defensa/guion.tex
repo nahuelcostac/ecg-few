@@ -51,8 +51,8 @@ La presentación es una adaptación a 16:9 de los modelos del apartado 6.1 del M
 24 & Resultados con ejemplos del simulador & 11:00\\
 25 & Matrices de confusión en el simulador & 11:30\\
 26 & Cambio de dominio & 11:35\\
-27 & Adaptación de dominio & 11:55\\
-28 & Cambio de dominio en ICL con selección estándar & 12:15\\
+27 & Cambio de dominio en ICL con selección estándar & 11:55\\
+28 & Adaptación de dominio & 12:15\\
 29 & CNN entrenada en el simulador y evaluada en el HUCA & 12:50\\
 30 & Métodos de adaptación de dominio en la CNN & 13:30\\
 31 & F1 de la clase positiva al cambiar de dominio & 14:00\\
@@ -252,19 +252,19 @@ A la izquierda se ve Gemma con 32 demostraciones balanceadas y a la derecha ResN
 
 En el segundo escenario se mantienen los ejemplos simulados y se evalúa en el HUCA.
 
-\textbf{Transición.} Para interpretar este escenario, conviene explicar primero el cambio de dominio.
+\textbf{Transición.} Veamos primero cómo cambia el rendimiento del ICL según el origen de las demostraciones.
 
-\Needspace{8\baselineskip}\section*{27. Adaptación de dominio}
-\textbf{Tiempo orientativo: }20 segundos.
-
-La ilustración muestra qué significa entrenar con imágenes de un origen y evaluar con imágenes de otro. Aquí pasamos de latidos simulados a registros del HUCA. Cambian el aspecto del trazado y la etiqueta evaluada: primero se describen rasgos de un latido y después se clasifica al paciente. En la CNN se probó incorporar imágenes del HUCA sin sus etiquetas para reducir la diferencia visual. Créditos visuales: \href{https://www.tarmacview.com/es/glossary/domain-adaptation/}{Fuente de la ilustración: TarmacView, glosario de adaptación de dominio.}
-
-\textbf{Transición.} Veamos ahora cómo cambia el rendimiento del ICL según el origen de las demostraciones.
-
-\Needspace{8\baselineskip}\section*{28. Cambio de dominio en ICL con selección estándar}
+\Needspace{8\baselineskip}\section*{27. Cambio de dominio en ICL con selección estándar}
 \textbf{Tiempo orientativo: }20 segundos.
 
 Con selección estándar, se compara el efecto del origen de las demostraciones. Las consultas clínicas se benefician de ejemplos del HUCA, mientras que las demostraciones simuladas aportan poco al clasificar los registros clínicos. Créditos visuales: Efecto del origen de los ejemplos con selección estándar. Elaboración propia.
+
+\textbf{Transición.} Para interpretar el cambio de dominio y las variantes de la CNN, introducimos la adaptación de dominio.
+
+\Needspace{8\baselineskip}\section*{28. Adaptación de dominio}
+\textbf{Tiempo orientativo: }20 segundos.
+
+La ilustración muestra qué significa entrenar con imágenes de un origen y evaluar con imágenes de otro. Aquí pasamos de latidos simulados a registros del HUCA. Cambian el aspecto del trazado y la etiqueta evaluada: primero se describen rasgos de un latido y después se clasifica al paciente. En la CNN se probó incorporar imágenes del HUCA sin sus etiquetas para reducir la diferencia visual. Créditos visuales: \href{https://www.tarmacview.com/es/glossary/domain-adaptation/}{Fuente de la ilustración: TarmacView, glosario de adaptación de dominio.}
 
 \textbf{Transición.} Veamos qué ocurre para ResNet18 al entrenar con el simulador y probar sobre el HUCA.
 

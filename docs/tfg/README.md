@@ -13,7 +13,7 @@ The PowerPoint represents the PDF pages as 3840 × 2160 images, with speaker not
 
 The prompt slides reproduce the four packaged templates in full: both system messages, the morphological task across three pages, and the clinical task across two pages. The original English wording, `{lead}` placeholder, Markdown fences, and JSON schemas are preserved. Speaker notes explain the substitution of V1 and the sequence of K labelled demonstrations followed by the unlabelled query. [Prompt provenance](defensa/data/prompt_provenance.json) records the template paths, hashes, and slide mapping. These support slides do not extend the main rehearsal route.
 
-The three individual scenario introduction slides display “Resultados” in the upper-left corner to identify the results section. The scenario overview retains its existing layout.
+The three individual scenario introduction slides display “Resultados” in the upper-left corner to identify the results section. The scenario overview retains its existing layout. The domain-change block presents the ICL results first, followed by the domain-adaptation explanation and the CNN results.
 
 The limitations slide focuses on the limited HUCA cohort without external validation and the input restricted to a rendered central V1 beat. It pairs an exterior hospital photograph with a precordial-lead illustration highlighting V1; [visual credits and adaptations](defensa/assets/referencias_visuales/README.md) document both resources. The former interpretation and open-weights blocks have been removed from that slide.
 

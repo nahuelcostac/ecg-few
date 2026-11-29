@@ -467,19 +467,6 @@ Fuentes: \href{https://scikit-learn.org/stable/modules/generated/sklearn.metrics
 \note{En el segundo escenario se mantienen los ejemplos simulados y se evalúa en el HUCA.}
 \end{frame}}
 
-\expandafter\newcommand\csname Slideantecedente_dominio\endcsname{%
-\renewcommand{\defenseblock}{Resultados 2/3 \enspace Simulador \(\rightarrow\) HUCA}
-\renewcommand{\defensenav}{Defensa del TFG}
-\begin{frame}[c]\hypertarget{antecedente_dominio}{}
-\frametitle{Adaptación de dominio}
-\centering
-\includegraphics[width=260mm,height=104mm,keepaspectratio]{assets/referencias_visuales/tarmac_domain.png}\par
-\vspace{2mm}
-{\fontsize{18}{24}\selectfont Simulador \(\rightarrow\) HUCA\par}
-
-\note{La ilustración muestra qué significa entrenar con imágenes de un origen y evaluar con imágenes de otro. Aquí pasamos de latidos simulados a registros del HUCA. Cambian el aspecto del trazado y la etiqueta evaluada: primero se describen rasgos de un latido y después se clasifica al paciente. En la CNN se probó incorporar imágenes del HUCA sin sus etiquetas para reducir la diferencia visual. Créditos visuales: \href{https://www.tarmacview.com/es/glossary/domain-adaptation/}{Fuente de la ilustración: TarmacView, glosario de adaptación de dominio.}}
-\end{frame}}
-
 \expandafter\newcommand\csname Slidea11\endcsname{%
 \renewcommand{\defenseblock}{Resultados 2/3 \enspace Simulador \(\rightarrow\) HUCA}
 \renewcommand{\defensenav}{Defensa del TFG}
@@ -498,6 +485,19 @@ Fuentes: \href{https://scikit-learn.org/stable/modules/generated/sklearn.metrics
 \includegraphics[width=245mm]{assets/context_xaxis.pdf}\par
 
 \note{Con selección estándar, se compara el efecto del origen de las demostraciones. Las consultas clínicas se benefician de ejemplos del HUCA, mientras que las demostraciones simuladas aportan poco al clasificar los registros clínicos. Créditos visuales: Efecto del origen de los ejemplos con selección estándar. Elaboración propia.}
+\end{frame}}
+
+\expandafter\newcommand\csname Slideantecedente_dominio\endcsname{%
+\renewcommand{\defenseblock}{Resultados 2/3 \enspace Simulador \(\rightarrow\) HUCA}
+\renewcommand{\defensenav}{Defensa del TFG}
+\begin{frame}[c]\hypertarget{antecedente_dominio}{}
+\frametitle{Adaptación de dominio}
+\centering
+\includegraphics[width=260mm,height=104mm,keepaspectratio]{assets/referencias_visuales/tarmac_domain.png}\par
+\vspace{2mm}
+{\fontsize{18}{24}\selectfont Simulador \(\rightarrow\) HUCA\par}
+
+\note{La ilustración muestra qué significa entrenar con imágenes de un origen y evaluar con imágenes de otro. Aquí pasamos de latidos simulados a registros del HUCA. Cambian el aspecto del trazado y la etiqueta evaluada: primero se describen rasgos de un latido y después se clasifica al paciente. En la CNN se probó incorporar imágenes del HUCA sin sus etiquetas para reducir la diferencia visual. Créditos visuales: \href{https://www.tarmacview.com/es/glossary/domain-adaptation/}{Fuente de la ilustración: TarmacView, glosario de adaptación de dominio.}}
 \end{frame}}
 
 \expandafter\newcommand\csname Slidep11\endcsname{%
