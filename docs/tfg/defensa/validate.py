@@ -159,7 +159,14 @@ def main() -> None:
     headings = "Escenario Origen de ejemplos Datos de prueba"
     for ident, row in scenarios.items():
         assert row[0] in overview
-        assert " ".join(texts[route.index(ident)].split()) == " ".join((headings, *row))
+        assert " ".join(texts[route.index(ident)].split()) == " ".join(
+            ("Resultados", headings, *row)
+        )
+        page = document[route.index(ident)]
+        label = page.get_textpage().get_text_bounded(
+            0, page.get_height() * 0.85, page.get_width() * 0.25, page.get_height()
+        )
+        assert label.strip() == "Resultados", ident
     morphology = " ".join(texts[route.index("latido")].split())
     assert all(label in morphology for label in ("QRS", "RBBB", "Segmento ST", "Onda T"))
     assert not any("??" in text for text in texts)

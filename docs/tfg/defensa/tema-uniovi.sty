@@ -55,6 +55,10 @@
   {\fontsize{20}{26}\selectfont\bfseries Origen de ejemplos} &
   {\fontsize{20}{26}\selectfont\bfseries Datos de prueba}\\}
 \newcommand{\scenariofocus}[3]{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=base west,text=UOGray,font=\fontsize{13}{16}\selectfont]
+      at ([xshift=15mm,yshift=-10mm]current page.north west) {\defenseblock};
+  \end{tikzpicture}%
   \vfill
   \begin{center}
     \setlength{\tabcolsep}{4mm}%
