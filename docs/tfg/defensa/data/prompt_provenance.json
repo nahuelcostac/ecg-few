@@ -1,0 +1,37 @@
+{
+  "description": "Literal experimental prompt templates reproduced after the budget. Only line wrapping and pagination change. The lead placeholder is replaced with V1 at runtime.",
+  "sources": [
+    {
+      "path": "src/ecg_few/prompts/templates/system/qrs_huca.md",
+      "sha256": "e114f7d1117eab481f10a8bb3f99ff8d5a0600b708209e5b376bb3c5499b3012",
+      "slides": [
+        "prompts_sistema"
+      ]
+    },
+    {
+      "path": "src/ecg_few/prompts/templates/qrs/right_precordial_morphology.md",
+      "sha256": "30f561fbf6b150806f436ac7914b7cbfe64b6340f2f0952c50549cc745d5c151",
+      "slides": [
+        "prompt_morfologia_1",
+        "prompt_morfologia_2",
+        "prompt_morfologia_3"
+      ]
+    },
+    {
+      "path": "src/ecg_few/prompts/templates/system/clinical_brugada_huca.md",
+      "sha256": "35e5820ae9b536a1a927fa43ec48c3676a00330649e3a78efd1a328b49f1fcef",
+      "slides": [
+        "prompts_sistema"
+      ]
+    },
+    {
+      "path": "src/ecg_few/prompts/templates/clinical/brugada_patient.md",
+      "sha256": "9149ccb395aa02d8de1b71c7b1a4a9f58bb13e410101e29775b645e34ab447cf",
+      "slides": [
+        "prompt_clinico_1",
+        "prompt_clinico_2"
+      ]
+    }
+  ],
+  "message_builder": "src/ecg_few/vlm/messages.py"
+}

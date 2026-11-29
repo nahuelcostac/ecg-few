@@ -41,7 +41,10 @@ try {
     });
     slide.speakerNotes.text = source.notes
       .replace(/\\(\w+)\{\}/g, (original, name) => macros.get(name) ?? original)
-      .replace(/\\href\{([^{}]+)\}\{([^{}]+)\}/g, "$2 ($1)");
+      .replace(/\\href\{([^{}]+)\}\{([^{}]+)\}/g, "$2 ($1)")
+      .replace(/\\url\{([^{}]+)\}/g, "$1")
+      .replaceAll("\\texttt{\\{lead\\}}", "{lead}")
+      .replaceAll("\\_", "_");
   }
 
   const deck = await PresentationFile.exportPptx(presentation);

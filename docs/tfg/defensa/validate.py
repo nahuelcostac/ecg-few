@@ -53,7 +53,7 @@ def main() -> None:
     ).split()
     main_slides = [slide for slide in slides if slide["section"] == "main"]
     assert [slide["id"] for slide in main_slides] == expected_main
-    assert len(slides) == len({slide["id"] for slide in slides}) == 41
+    assert len(slides) == len({slide["id"] for slide in slides}) == 47
     assert sum(slide["seconds"] for slide in main_slides) == 1070
     assert len(inventory["scientific_figures"]) == 21
     assert all(slide["id"] not in {"a05", "p12"} for slide in slides)
@@ -67,7 +67,37 @@ def main() -> None:
     assert all(not slide["figures"] for slide in slides if slide["section"] != "main")
     route = inventory["routes"]["18min"]
     assert route == [slide["id"] for slide in slides]
-    assert route[-4:] == ["cierre", "presupuesto", "a13", "a14"]
+    prompt_ids = [
+        "prompts_sistema",
+        "prompt_morfologia_1",
+        "prompt_morfologia_2",
+        "prompt_morfologia_3",
+        "prompt_clinico_1",
+        "prompt_clinico_2",
+    ]
+    assert route[-10:] == ["cierre", "presupuesto", *prompt_ids, "a13", "a14"]
+    prompt_provenance = json.loads(
+        (HERE / "data/prompt_provenance.json").read_text(encoding="utf-8")
+    )
+    for source in prompt_provenance["sources"]:
+        fragments = [
+            fragment["text"]
+            for slide in slides
+            for fragment in slide.get("prompt_fragments", [])
+            if fragment["source"] == source["path"]
+        ]
+        assert source["slides"] == [
+            slide["id"]
+            for slide in slides
+            if any(
+                fragment["source"] == source["path"]
+                for fragment in slide.get("prompt_fragments", [])
+            )
+        ]
+        original = ROOT / source["path"]
+        if original.is_file():
+            assert sha(original) == source["sha256"], source["path"]
+            assert "\n\n".join(fragments) == original.read_text(encoding="utf-8").strip()
     budget = json.loads((HERE / "data/budget_estimate.json").read_text(encoding="utf-8"))
     assert all(item["quantity"] * item["eur_per_unit"] == item["amount_eur"] for item in budget["items"])
     assert sum(item["amount_eur"] for item in budget["items"]) == budget["subtotal_eur"]
@@ -95,6 +125,9 @@ def main() -> None:
     assert len(document) == len(route)
     assert all(abs(page.get_width() / page.get_height() - 16 / 9) < 0.001 for page in document)
     texts = [page.get_textpage().get_text_range() for page in document]
+    for slide, text in zip(slides, texts, strict=True):
+        for fragment in slide.get("prompt_fragments", []):
+            assert "".join(fragment["text"].split()) in "".join(text.split()), slide["id"]
     combined = "\n".join(texts)
     assert ";" not in combined
     assert "Alejandro Moris Lara" not in combined

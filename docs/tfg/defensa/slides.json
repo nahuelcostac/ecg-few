@@ -475,6 +475,112 @@
     "transition": ""
   },
   {
+    "id": "prompts_sistema",
+    "title": "Prompts de sistema",
+    "seconds": 0,
+    "section": "appendix",
+    "block": "Prompts",
+    "figures": [],
+    "latex": "\\begin{columns}[T,onlytextwidth]\n\\begin{column}{.48\\textwidth}\n{\\fontsize{22}{28}\\selectfont\\color{UOGreen} Tarea morfológica\\par}\\vspace{4mm}\n{\\fontsize{18}{24}\\selectfont\\ttfamily\\raggedright\nYou are evaluating single-beat right precordial ECG images from lead V1. Use only the visible morphology in the ECG image. Treat each finding as an independent visual attribute of the beat, not as a final diagnosis.\\par\\vspace{4mm}\nReturn only the requested JSON. Do not include prose, markdown, caveats, a diagnosis, or a clinical recommendation.\\par\\vspace{4mm}\n}\\end{column}\n\\begin{column}{.48\\textwidth}\n{\\fontsize{22}{28}\\selectfont\\color{UOGreen} Tarea clínica\\par}\\vspace{4mm}\n{\\fontsize{18}{24}\\selectfont\\ttfamily\\raggedright\nYou are evaluating a single lead V1 right precordial ECG beat image from one patient.\\par\\vspace{4mm}\nUse only the visible morphology in the image and the in-context examples. The label is a research reference for suspected Brugada triage. It must not be used as an autonomous diagnosis.\\par\\vspace{4mm}\nReturn only the requested JSON. Do not include prose, markdown, caveats, a diagnosis, or a clinical recommendation.\\par\\vspace{4mm}\n}\\end{column}\n\\end{columns}",
+    "notes": "Se muestran los dos mensajes de sistema literales. El primero define tres atributos visuales independientes. El segundo define una referencia de investigación para triaje de Brugada, sin diagnóstico autónomo. Los prompts se conservan en inglés. Fuentes: plantillas system/qrs\\_huca.md y system/clinical\\_brugada\\_huca.md de src/ecg\\_few/prompts/templates/. En cada petición, el mensaje de sistema precede a K demostraciones etiquetadas, cuando las hay, y a la consulta nueva. K es el número de ejemplos etiquetados del contexto. Cada demostración intercala un mensaje de usuario con imagen y tarea y un mensaje de asistente con la etiqueta JSON de referencia. La consulta final no incluye su etiqueta. La entrada experimental es un trazado renderizado del latido central de V1. Los pesos de Gemma permanecen fijos. La CNN no utiliza estos prompts.",
+    "transition": "",
+    "prompt_fragments": [
+      {
+        "source": "src/ecg_few/prompts/templates/system/qrs_huca.md",
+        "text": "You are evaluating single-beat right precordial ECG images from lead V1.\nUse only the visible morphology in the ECG image. Treat each finding as an\nindependent visual attribute of the beat, not as a final diagnosis.\n\nReturn only the requested JSON. Do not include prose, markdown, caveats, a\ndiagnosis, or a clinical recommendation."
+      },
+      {
+        "source": "src/ecg_few/prompts/templates/system/clinical_brugada_huca.md",
+        "text": "You are evaluating a single lead V1 right precordial ECG beat image from one\npatient.\n\nUse only the visible morphology in the image and the in-context examples. The\nlabel is a research reference for suspected Brugada triage. It must not be used\nas an autonomous diagnosis.\n\nReturn only the requested JSON. Do not include prose, markdown, caveats, a\ndiagnosis, or a clinical recommendation."
+      }
+    ]
+  },
+  {
+    "id": "prompt_morfologia_1",
+    "title": "Prompt morfológico (1/3)",
+    "seconds": 0,
+    "section": "appendix",
+    "block": "Prompts",
+    "figures": [],
+    "latex": "{\\fontsize{18}{23}\\selectfont\\ttfamily\\raggedright\n\\mbox{Analyze this single-beat right precordial ECG image from lead \\{lead\\}.}\\par\n\\vspace{2mm}\n\\mbox{Inspect the beat from left to right:}\\par\n\\hspace*{3.6mm}\\mbox{- identify the QRS complex, including any second positive terminal deflection}\\par\n\\hspace*{3.6mm}\\mbox{- use the flat PR/TP segment around the beat as the visual baseline when visible}\\par\n\\hspace*{3.6mm}\\mbox{- inspect the J point and ST segment immediately after the QRS}\\par\n\\hspace*{3.6mm}\\mbox{- inspect the T wave that follows the ST segment}\\par\n\\vspace{2mm}\n\\mbox{Evaluate these morphology findings independently:}\\par\n}",
+    "notes": "Parte 1 de tres del mismo prompt, reproducida literalmente. No son prompts alternativos. Fuente: \\url{src/ecg_few/prompts/templates/qrs/right_precordial_morphology.md}. El marcador \\texttt{\\{lead\\}} se sustituye por V1 antes de enviar el mensaje. Se pide evaluar RBBB, elevación del ST e inversión de T de forma independiente. Estas anotaciones morfológicas no equivalen a la etiqueta clínica por paciente. El bloque JSON ilustra las claves y los tipos exigidos, no la respuesta esperada para todos los latidos. Las marcas de bloque Markdown también forman parte de la plantilla.",
+    "transition": "",
+    "prompt_fragments": [
+      {
+        "source": "src/ecg_few/prompts/templates/qrs/right_precordial_morphology.md",
+        "text": "Analyze this single-beat right precordial ECG image from lead {lead}.\n\nInspect the beat from left to right:\n  - identify the QRS complex, including any second positive terminal deflection\n  - use the flat PR/TP segment around the beat as the visual baseline when visible\n  - inspect the J point and ST segment immediately after the QRS\n  - inspect the T wave that follows the ST segment\n\nEvaluate these morphology findings independently:"
+      }
+    ]
+  },
+  {
+    "id": "prompt_morfologia_2",
+    "title": "Prompt morfológico (2/3)",
+    "seconds": 0,
+    "section": "appendix",
+    "block": "Prompts",
+    "figures": [],
+    "latex": "{\\fontsize{18}{23}\\selectfont\\ttfamily\\raggedright\n\\mbox{RBBB:}\\par\n\\hspace*{3.6mm}\\mbox{- true when the QRS has a right-precordial terminal conduction pattern such as}\\par\n\\hspace*{7.2mm}\\mbox{RSR\\textquotesingle{}, rSr\\textquotesingle{}, rsR\\textquotesingle{}, or a clear late positive R\\textquotesingle{} after the initial QRS deflection}\\par\n\\hspace*{3.6mm}\\mbox{- also true when the terminal part of the QRS looks delayed or widened in a way}\\par\n\\hspace*{7.2mm}\\mbox{compatible with right bundle branch block morphology}\\par\n\\hspace*{3.6mm}\\mbox{- false when there is no clear terminal R\\textquotesingle{} or delayed terminal QRS morphology}\\par\n\\vspace{2mm}\n\\mbox{ST\\_ELEVATION:}\\par\n\\hspace*{3.6mm}\\mbox{- true when the J point or ST segment after the QRS remains above the visual}\\par\n\\hspace*{7.2mm}\\mbox{baseline}\\par\n\\hspace*{3.6mm}\\mbox{- coved/convex elevation and saddleback elevation count when visually present}\\par\n\\hspace*{3.6mm}\\mbox{- false when the ST segment returns to baseline or is not visibly elevated}\\par\n}",
+    "notes": "Parte 2 de tres del mismo prompt, reproducida literalmente. No son prompts alternativos. Fuente: \\url{src/ecg_few/prompts/templates/qrs/right_precordial_morphology.md}. El marcador \\texttt{\\{lead\\}} se sustituye por V1 antes de enviar el mensaje. Se pide evaluar RBBB, elevación del ST e inversión de T de forma independiente. Estas anotaciones morfológicas no equivalen a la etiqueta clínica por paciente. El bloque JSON ilustra las claves y los tipos exigidos, no la respuesta esperada para todos los latidos. Las marcas de bloque Markdown también forman parte de la plantilla.",
+    "transition": "",
+    "prompt_fragments": [
+      {
+        "source": "src/ecg_few/prompts/templates/qrs/right_precordial_morphology.md",
+        "text": "RBBB:\n  - true when the QRS has a right-precordial terminal conduction pattern such as\n    RSR', rSr', rsR', or a clear late positive R' after the initial QRS deflection\n  - also true when the terminal part of the QRS looks delayed or widened in a way\n    compatible with right bundle branch block morphology\n  - false when there is no clear terminal R' or delayed terminal QRS morphology\n\nST_ELEVATION:\n  - true when the J point or ST segment after the QRS remains above the visual\n    baseline\n  - coved/convex elevation and saddleback elevation count when visually present\n  - false when the ST segment returns to baseline or is not visibly elevated"
+      }
+    ]
+  },
+  {
+    "id": "prompt_morfologia_3",
+    "title": "Prompt morfológico (3/3)",
+    "seconds": 0,
+    "section": "appendix",
+    "block": "Prompts",
+    "figures": [],
+    "latex": "{\\fontsize{18}{23}\\selectfont\\ttfamily\\raggedright\n\\mbox{T\\_WAVE\\_INVERSION:}\\par\n\\hspace*{3.6mm}\\mbox{- true when the T wave after the ST segment is predominantly negative, below}\\par\n\\hspace*{7.2mm}\\mbox{the visual baseline}\\par\n\\hspace*{3.6mm}\\mbox{- false when the T wave is upright, flat without a clear negative component, or}\\par\n\\hspace*{7.2mm}\\mbox{not visible enough to judge as inverted}\\par\n\\vspace{2mm}\n\\mbox{Return only valid JSON with boolean values for exactly these keys:}\\par\n\\vspace{2mm}\n\\mbox{\\textasciigrave{}\\textasciigrave{}\\textasciigrave{}json}\\par\n\\mbox{\\{}\\par\n\\hspace*{3.6mm}\\mbox{\"RBBB\": true,}\\par\n\\hspace*{3.6mm}\\mbox{\"ST\\_ELEVATION\": true,}\\par\n\\hspace*{3.6mm}\\mbox{\"T\\_WAVE\\_INVERSION\": true}\\par\n\\mbox{\\}}\\par\n\\mbox{\\textasciigrave{}\\textasciigrave{}\\textasciigrave{}}\\par\n}",
+    "notes": "Parte 3 de tres del mismo prompt, reproducida literalmente. No son prompts alternativos. Fuente: \\url{src/ecg_few/prompts/templates/qrs/right_precordial_morphology.md}. El marcador \\texttt{\\{lead\\}} se sustituye por V1 antes de enviar el mensaje. Se pide evaluar RBBB, elevación del ST e inversión de T de forma independiente. Estas anotaciones morfológicas no equivalen a la etiqueta clínica por paciente. El bloque JSON ilustra las claves y los tipos exigidos, no la respuesta esperada para todos los latidos. Las marcas de bloque Markdown también forman parte de la plantilla.",
+    "transition": "",
+    "prompt_fragments": [
+      {
+        "source": "src/ecg_few/prompts/templates/qrs/right_precordial_morphology.md",
+        "text": "T_WAVE_INVERSION:\n  - true when the T wave after the ST segment is predominantly negative, below\n    the visual baseline\n  - false when the T wave is upright, flat without a clear negative component, or\n    not visible enough to judge as inverted\n\nReturn only valid JSON with boolean values for exactly these keys:\n\n```json\n{\n  \"RBBB\": true,\n  \"ST_ELEVATION\": true,\n  \"T_WAVE_INVERSION\": true\n}\n```"
+      }
+    ]
+  },
+  {
+    "id": "prompt_clinico_1",
+    "title": "Prompt clínico (1/2)",
+    "seconds": 0,
+    "section": "appendix",
+    "block": "Prompts",
+    "figures": [],
+    "latex": "{\\fontsize{18}{23}\\selectfont\\ttfamily\\raggedright\n\\mbox{Analyze this single right precordial ECG beat image from lead \\{lead\\} from one patient.}\\par\n\\vspace{2mm}\n\\mbox{Decide whether the patient is compatible with the Brugada-positive research}\\par\n\\mbox{reference used in this study.}\\par\n\\vspace{2mm}\n\\mbox{Look for right-precordial Brugada-type visual evidence in V1:}\\par\n\\hspace*{3.6mm}\\mbox{- J-point or ST elevation immediately after the QRS}\\par\n\\hspace*{3.6mm}\\mbox{- a coved or convex descending ST segment, especially when followed by a}\\par\n\\hspace*{7.2mm}\\mbox{predominantly negative T wave}\\par\n\\hspace*{3.6mm}\\mbox{- a saddleback ST shape can be supportive but is less specific by itself}\\par\n\\hspace*{3.6mm}\\mbox{- terminal right-precordial QRS features such as rSr\\textquotesingle{} or RSR\\textquotesingle{} can support the}\\par\n\\hspace*{7.2mm}\\mbox{visual pattern, but should not be the only reason for a positive label}\\par\n}",
+    "notes": "Parte 1 de dos del mismo prompt clínico, reproducida literalmente. Fuente: \\url{src/ecg_few/prompts/templates/clinical/brugada_patient.md}. El marcador \\texttt{\\{lead\\}} se sustituye por V1. La salida es un único booleano, clinical\\_brugada, para la referencia de investigación del paciente. El valor true del bloque JSON es un ejemplo de formato, no una etiqueta impuesta a la consulta. Con K igual a cero se conserva la instrucción y no se añaden demostraciones. Con demostraciones clínicas, se añaden imágenes y etiquetas de pacientes del contexto antes de la consulta. Gemma no dispone del conjunto adicional de ocho pacientes de validación de la CNN. Las marcas de bloque Markdown se conservan como en la plantilla.",
+    "transition": "",
+    "prompt_fragments": [
+      {
+        "source": "src/ecg_few/prompts/templates/clinical/brugada_patient.md",
+        "text": "Analyze this single right precordial ECG beat image from lead {lead} from one patient.\n\nDecide whether the patient is compatible with the Brugada-positive research\nreference used in this study.\n\nLook for right-precordial Brugada-type visual evidence in V1:\n  - J-point or ST elevation immediately after the QRS\n  - a coved or convex descending ST segment, especially when followed by a\n    predominantly negative T wave\n  - a saddleback ST shape can be supportive but is less specific by itself\n  - terminal right-precordial QRS features such as rSr' or RSR' can support the\n    visual pattern, but should not be the only reason for a positive label"
+      }
+    ]
+  },
+  {
+    "id": "prompt_clinico_2",
+    "title": "Prompt clínico (2/2)",
+    "seconds": 0,
+    "section": "appendix",
+    "block": "Prompts",
+    "figures": [],
+    "latex": "{\\fontsize{18}{23}\\selectfont\\ttfamily\\raggedright\n\\mbox{Return false when the beat is visually closer to a normal V1 morphology, when ST}\\par\n\\mbox{elevation is absent, or when the image does not show enough Brugada-type}\\par\n\\mbox{evidence. Use the support examples, when present, to calibrate the study label.}\\par\n\\vspace{2mm}\n\\mbox{Return only valid JSON with exactly this key:}\\par\n\\vspace{2mm}\n\\mbox{\\textasciigrave{}\\textasciigrave{}\\textasciigrave{}json}\\par\n\\mbox{\\{}\\par\n\\hspace*{3.6mm}\\mbox{\"clinical\\_brugada\": true}\\par\n\\mbox{\\}}\\par\n\\mbox{\\textasciigrave{}\\textasciigrave{}\\textasciigrave{}}\\par\n}",
+    "notes": "Parte 2 de dos del mismo prompt clínico, reproducida literalmente. Fuente: \\url{src/ecg_few/prompts/templates/clinical/brugada_patient.md}. El marcador \\texttt{\\{lead\\}} se sustituye por V1. La salida es un único booleano, clinical\\_brugada, para la referencia de investigación del paciente. El valor true del bloque JSON es un ejemplo de formato, no una etiqueta impuesta a la consulta. Con K igual a cero se conserva la instrucción y no se añaden demostraciones. Con demostraciones clínicas, se añaden imágenes y etiquetas de pacientes del contexto antes de la consulta. Gemma no dispone del conjunto adicional de ocho pacientes de validación de la CNN. Las marcas de bloque Markdown se conservan como en la plantilla.",
+    "transition": "",
+    "prompt_fragments": [
+      {
+        "source": "src/ecg_few/prompts/templates/clinical/brugada_patient.md",
+        "text": "Return false when the beat is visually closer to a normal V1 morphology, when ST\nelevation is absent, or when the image does not show enough Brugada-type\nevidence. Use the support examples, when present, to calibrate the study label.\n\nReturn only valid JSON with exactly this key:\n\n```json\n{\n  \"clinical_brugada\": true\n}\n```"
+      }
+    ]
+  },
+  {
     "id": "a13",
     "title": "Referencias clínicas y estado del arte",
     "seconds": 0,
