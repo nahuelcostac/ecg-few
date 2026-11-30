@@ -18,7 +18,7 @@
         "p14"
       ],
       "pages_18min": [
-        36
+        35
       ],
       "format": "vector PDF"
     },
@@ -29,7 +29,7 @@
         "p13"
       ],
       "pages_18min": [
-        34
+        33
       ],
       "format": "vector PDF"
     },
@@ -117,7 +117,7 @@
         "icl_contexto_clinico"
       ],
       "pages_18min": [
-        35
+        34
       ],
       "format": "vector PDF"
     },
@@ -188,17 +188,6 @@
       "format": "vector PDF"
     },
     {
-      "file": "assets/gemma_transfer_standard_confusions.pdf",
-      "sha256": "64c471d65bd270060c7dd06084d83c4f195d81738aecd3c35fc7b5cb95e76750",
-      "slides": [
-        "gemma_transfer_confusiones"
-      ],
-      "pages_18min": [
-        32
-      ],
-      "format": "vector PDF"
-    },
-    {
       "file": "assets/icl_general_dong2024.pdf",
       "sha256": "145f27d4c7294073219bb739ac92150bfa43f2295884a160ed78d47f4d31f151",
       "slides": [
@@ -256,9 +245,9 @@
       "format": "vector PDF"
     }
   ],
-  "unique_count": 23,
+  "unique_count": 22,
   "main_slide_count": {
-    "18min": 40
+    "18min": 39
   },
   "routes": {
     "18min": [
@@ -293,7 +282,6 @@
       "antecedente_dominio",
       "a09",
       "a10",
-      "gemma_transfer_confusiones",
       "escenario_clinico",
       "p13",
       "icl_contexto_clinico",
@@ -497,12 +485,6 @@
     {
       "slide": "a10",
       "title": "F1 de la clase positiva al cambiar de dominio",
-      "block": "Resultados 2/3 \\enspace Simulador \\(\\rightarrow\\) HUCA",
-      "seconds": 30
-    },
-    {
-      "slide": "gemma_transfer_confusiones",
-      "title": "Gemma: predominio de predicciones negativas",
       "block": "Resultados 2/3 \\enspace Simulador \\(\\rightarrow\\) HUCA",
       "seconds": 30
     },

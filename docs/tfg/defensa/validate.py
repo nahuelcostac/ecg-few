@@ -49,14 +49,14 @@ def main() -> None:
     inventory = json.loads((HERE / "inventario_figuras.json").read_text(encoding="utf-8"))
     slides = json.loads((HERE / "slides.json").read_text(encoding="utf-8"))
     expected_main = (
-        "p01 problema p02 a03 objetivos indice antecedentes latido p03 a15 cnn_concepto p05 p06 a04 huca p04 p08 p07 a06 escenarios p09 metricas escenario_simulador p10 a07 escenario_transferencia a11 p11 antecedente_dominio a09 a10 gemma_transfer_confusiones escenario_clinico p13 icl_contexto_clinico p14 p16 p15 futuro cierre"
+        "p01 problema p02 a03 objetivos indice antecedentes latido p03 a15 cnn_concepto p05 p06 a04 huca p04 p08 p07 a06 escenarios p09 metricas escenario_simulador p10 a07 escenario_transferencia a11 p11 antecedente_dominio a09 a10 escenario_clinico p13 icl_contexto_clinico p14 p16 p15 futuro cierre"
     ).split()
     main_slides = [slide for slide in slides if slide["section"] == "main"]
     assert [slide["id"] for slide in main_slides] == expected_main
-    assert len(slides) == len({slide["id"] for slide in slides}) == 49
-    assert sum(slide["seconds"] for slide in main_slides) == 1120
-    assert len(inventory["scientific_figures"]) == 23
-    assert all(slide["id"] not in {"a05", "p12"} for slide in slides)
+    assert len(slides) == len({slide["id"] for slide in slides}) == 48
+    assert sum(slide["seconds"] for slide in main_slides) == 1090
+    assert len(inventory["scientific_figures"]) == 22
+    assert all(slide["id"] not in {"a05", "p12", "gemma_transfer_confusiones"} for slide in slides)
     diagram = ET.parse(HERE / "assets/fig_pipeline_experimental.drawio")
     labels = {
         cell.get("value"): float(cell.find("mxGeometry").get("y"))
@@ -149,7 +149,8 @@ def main() -> None:
     combined = "\n".join(texts)
     assert "HUCA, contexto HUCA" not in texts[route.index("a11")]
     assert "HUCA, contexto HUCA" in texts[route.index("icl_contexto_clinico")]
-    assert "4,3" in texts[route.index("gemma_transfer_confusiones")]
+    assert "Gemma: predominio de predicciones negativas" not in combined
+    assert route[route.index("a10") + 1] == "escenario_clinico"
     assert ";" not in combined
     assert "Alejandro Moris Lara" not in combined
     assert "Alejandro Morís Lara" in combined

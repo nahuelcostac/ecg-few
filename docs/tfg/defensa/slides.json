@@ -377,22 +377,9 @@
     ],
     "latex": "\\fullfigure[108mm]{transfer_f1.pdf}\n",
     "notes": "El panel de F1 permite examinar la detección de positivos al cambiar de dominio. El rendimiento sigue siendo bajo en la clasificación clínica, tanto con las variantes de adaptación como con las demostraciones simuladas de Gemma. Esto ayuda a interpretar una especificidad alta cuando se predice casi siempre la clase negativa. Créditos visuales: F1 de la clase positiva ante el cambio de dominio. Elaboración propia. Para Gemma con ejemplos del simulador, F1 es cero con K=2 y K=4 en selección estándar. Con K=32, F1 es 0,079 en selección estándar y 0,124 en selección balanceada. No se afirma que todas las configuraciones predigan siempre la clase negativa.",
-    "transition": "Las matrices de confusión de Gemma muestran por qué la sensibilidad es tan baja.",
+    "transition": "Pasamos a la evaluación clínica, donde los ejemplos proceden del propio HUCA.",
     "section": "main",
     "block": "Resultados 2/3 \\enspace Simulador \\(\\rightarrow\\) HUCA"
-  },
-  {
-    "id": "gemma_transfer_confusiones",
-    "title": "Gemma: predominio de predicciones negativas",
-    "seconds": 30,
-    "section": "main",
-    "block": "Resultados 2/3 \\enspace Simulador \\(\\rightarrow\\) HUCA",
-    "figures": [
-      "gemma_transfer_standard_confusions.pdf"
-    ],
-    "latex": "\\fullfigure[100mm]{gemma_transfer_standard_confusions.pdf}\n\\takeaway{Con \\(K=4\\), todas las predicciones son negativas. Con \\(K=32\\), la sensibilidad es del 4,3\\,\\%.}\n",
-    "notes": "Gemma 4 se evalúa en el HUCA con demostraciones del simulador y selección estándar. Las matrices se normalizan por clase real. Con K=4, TP=0, FN=348, FP=0 y TN=603: todas las predicciones son negativas. Con K=32, TP=15, FN=333, FP=12 y TN=591: detecta el 4,3 \\% de los positivos y conserva una especificidad del 98,0 \\%. Los recuentos reúnen tres evaluaciones sobre los mismos 317 pacientes, 116 positivos y 201 negativos, no 951 pacientes independientes. Con K=2 también predice todo como negativo. Sin demostraciones, el resultado igualmente es todo negativo, pero corresponde a otra condición, K=0. La ausencia completa de aciertos positivos no se generaliza a K=8,16,32 ni a las demostraciones clínicas. Fuente: \\url{outputs/final_results_tfg/loocv/vlm/vlm_summary_by_model_condition_k.csv}, model=google/gemma-4-E4B-it, condition=estandar, K=4 y K=32. Créditos visuales: elaboración propia a partir de agregados canónicos.",
-    "transition": "Pasamos a la evaluación clínica, donde los ejemplos proceden del propio HUCA."
   },
   {
     "section": "main",
