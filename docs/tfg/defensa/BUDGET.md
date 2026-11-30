@@ -1,6 +1,6 @@
 # Approximate research budget
 
-The support slide values the work and resources at **EUR 9,715 (approximately EUR 9,700)**. This is an approximate economic allocation, not an invoice. Personnel hours, depreciation, reserved equipment time, electricity and rounding are explicit assumptions. The author reports that Gemma ran on a borrowed, self-managed cluster with two A100 GPUs and the CNN ran on the author's own RTX 3060 PC. The former generic cloud-rental rates have been replaced.
+The support slide values the work and resources at **EUR 7,515 (approximately EUR 7,500)**. This is an approximate economic allocation, not an invoice. Personnel hours, depreciation, reserved equipment time, electricity and rounding are explicit assumptions. The author reports that Gemma ran on a borrowed, self-managed cluster with two A100 GPUs and the CNN ran on the author's own RTX 3060 PC. The former generic cloud-rental rates have been replaced.
 
 ## Personnel, equipment and total
 
@@ -9,18 +9,17 @@ The structure follows section 6.2, printed page 72, of Nahuel A. Costa Cortez's 
 | Item | Calculation or allowance | EUR |
 | --- | --- | ---: |
 | Research and development | 300 h × EUR 20/h | 6,000 |
-| Academic supervision | 40 h × EUR 50/h | 2,000 |
 | Clinical advice and data review | 10 h × EUR 60/h | 600 |
 | Borrowed two-A100 cluster: depreciation allocation | 20 node-hours × EUR 2.25/h | 45 |
 | Borrowed cluster: electricity and cooling | 20 h × 1 kW × 1.2 × EUR 0.25/kWh | 6 |
 | RTX 3060 PC: electricity | 10 h × 0.30 kW × EUR 0.25/kWh = EUR 0.75, rounded | 1 |
 | Existing workstation depreciation | EUR 1,200 / 48 months × 6 months | 150 |
 | Storage and backups | 6 months × EUR 5/month | 30 |
-| **Subtotal** | | **8,832** |
-| Contingency | 10%, rounded to whole euros | 883 |
-| **Estimated total** | | **9,715** |
+| **Subtotal** | | **6,832** |
+| Contingency | 10%, rounded to whole euros | 683 |
+| **Estimated total** | | **7,515** |
 
-Personnel rates are hypothetical loaded institutional costs, not official pay scales or recorded timesheets. Research includes literature review, the QRS/ST simulator, software, experiment operation, analysis, thesis and defense. Clinical advice is an allowance, not a measured cost of collecting or labeling the cohort. The existing workstation allocation includes the RTX 3060, so no separate RTX depreciation is charged in compute. Software licenses add zero euros.
+Academic supervision is excluded at the author's request. Personnel rates are hypothetical loaded institutional costs, not official pay scales or recorded timesheets. Research includes literature review, the QRS/ST simulator, software, experiment operation, analysis, thesis and defense. Clinical advice is an allowance, not a measured cost of collecting or labeling the cohort. The existing workstation allocation includes the RTX 3060, so no separate RTX depreciation is charged in compute. Software licenses add zero euros.
 
 ## Self-managed compute assumptions
 

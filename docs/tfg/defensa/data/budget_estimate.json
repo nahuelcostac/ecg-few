@@ -1,6 +1,6 @@
 {
   "status": "Approximate economic allocation using user-reported self-managed hardware, not an invoice",
-  "date": "2026-11-28",
+  "date": "2026-11-30",
   "currency": "EUR",
   "reference": {
     "author": "Nahuel A. Costa Cortez",
@@ -92,7 +92,7 @@
     "cnn_formula": "sum train_seconds and ssl_pretrain_seconds; shared external-training timings counted once per run, not once per held-out patient"
   },
   "assumptions": {
-    "personnel": "Illustrative loaded institutional hourly costs and assumed hours, unchanged from the prior estimate. They are not official salaries or recorded timesheets.",
+    "personnel": "Illustrative loaded institutional hourly costs and assumed hours for research and clinical advice. They are not official salaries or recorded timesheets. Academic supervision is excluded at the author's request.",
     "hardware_reported_by_author": {
       "vlm": "A borrowed self-managed cluster with two NVIDIA A100 GPUs, supplied by the supervisor",
       "cnn": "The author's own NVIDIA GeForce RTX 3060 PC",
@@ -142,7 +142,7 @@
     "software_licenses_eur": 0,
     "electricity_tariff": "EUR 0.25/kWh is an assumed calculation rate, not the university or author's actual tariff. Eurostat provides market context rather than a price quote for this equipment.",
     "clinical_data": "Existing supplied retrospective research data, no new acquisition or prospective validation budget.",
-    "excluded": "New recruitment, new clinical labeling, prospective or multicentre validation, production deployment, foundation-model pretraining, institutional overhead allocation and additional indirect taxes.",
+    "excluded": "Academic supervision, new recruitment, new clinical labeling, prospective or multicentre validation, production deployment, foundation-model pretraining, institutional overhead allocation and additional indirect taxes.",
     "sources": [
       {
         "title": "NVIDIA A100 data sheet",
@@ -175,13 +175,6 @@
       "unit": "hour",
       "eur_per_unit": 20,
       "amount_eur": 6000
-    },
-    {
-      "category": "Academic supervision (teaching and research staff)",
-      "quantity": 40,
-      "unit": "hour",
-      "eur_per_unit": 50,
-      "amount_eur": 2000
     },
     {
       "category": "Clinical advice and data review",
@@ -226,9 +219,9 @@
       "amount_eur": 30
     }
   ],
-  "subtotal_eur": 8832,
+  "subtotal_eur": 6832,
   "contingency_fraction": 0.1,
-  "contingency_eur": 883,
-  "total_eur": 9715,
+  "contingency_eur": 683,
+  "total_eur": 7515,
   "contingency_rounding": "nearest whole euro"
 }
