@@ -15,6 +15,8 @@ The prompt slides reproduce the four packaged templates in full: both system mes
 
 The three individual scenario introduction slides display “Resultados” in the upper-left corner to identify the results section. The scenario overview retains its existing layout. The domain-change block presents ICL with simulator examples, the CNN without adaptation, the domain-adaptation explanation, and adaptation results in balanced accuracy and F1. The initial ICL curve omits HUCA demonstrations. The complete three-curve comparison appears in the clinical block, after the main clinical comparison.
 
+The simulator slide enlarges the example tracing inside a compact box, retains the green header and original diagram typography, and uses larger RBBB, ST and TWI labels. Its arrow meets the midpoint of the example box. The editable vector source is [gaussian_generator_enlarged.tex](defensa/assets/gaussian_generator_enlarged.tex), with source hashes and crops in the [derivative provenance](defensa/data/presentation_figure_derivatives.json).
+
 The limitations slide focuses on the limited HUCA cohort without external validation and the input restricted to a rendered central V1 beat. It pairs an exterior hospital photograph with a precordial-lead illustration highlighting V1; [visual credits and adaptations](defensa/assets/referencias_visuales/README.md) document both resources. The former interpretation and open-weights blocks have been removed from that slide.
 
 ## Compile the sources

@@ -72,5 +72,55 @@
     ],
     "provenance": "data/transfer_evidence.json",
     "method": "Vector scientific figures from the preserved canonical aggregate snapshot. The first ICL plot excludes the clinical-demonstration series, which is retained in the clinical block. Confusions use standard simulator demonstrations at K=4 and K=32, normalized by reference class."
+  },
+  "simulator_diagram": {
+    "source": "assets/gaussian_generator.drawio.pdf",
+    "source_sha256": "80f440f737952c9d12cbc6a03269c1ffa5a1e2517966f55b5955d4ca43e42e70",
+    "file": "assets/gaussian_generator_enlarged.pdf",
+    "sha256": "f1553c539487c6e0a9446d2acc97db7d90d6c02bcdaecea1d1c34c8b315a4c19",
+    "editable_source": "assets/gaussian_generator_enlarged.tex",
+    "method": "Vector PDF crops preserve the original Gaussian component diagram and simulated tracing. The approved layout enlarges the tracing inside a compact example box, preserves the green header and matches its typography to the generator header. Morphology labels use 10-point Arial Bold. The connector ends at the exact midpoint of the example box left edge. No waveform or scientific content is recalculated.",
+    "components": {
+      "file": "assets/gaussian_generator_components.pdf",
+      "sha256": "1cd5479ca8ef0fe9903bdd0b0408e25ae8f20c74828882db4aa5ae2e2955ce34",
+      "crop_pdf_points": [
+        0,
+        0,
+        534,
+        377.03998
+      ],
+      "visible_clip_rectangles_pdf_points": [
+        [
+          0,
+          0,
+          479,
+          377.04
+        ],
+        [
+          479,
+          0,
+          55,
+          100
+        ],
+        [
+          479,
+          248,
+          55,
+          129.04
+        ]
+      ],
+      "clip_rectangle_format": "x, y, width, height"
+    },
+    "beat": {
+      "file": "assets/gaussian_generator_example_beat.pdf",
+      "sha256": "d2df1b29320e93907716985149b678ec2c43e8f31a9172a89f050ee4f05e9a6f",
+      "crop_pdf_points": [
+        555,
+        174,
+        674,
+        211
+      ]
+    },
+    "scope": "Only defense slide 13 (p06); the original source, other slides and canonical results are preserved."
   }
 }

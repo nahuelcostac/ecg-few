@@ -177,8 +177,8 @@
       "format": "vector PDF"
     },
     {
-      "file": "assets/gaussian_generator.drawio.pdf",
-      "sha256": "80f440f737952c9d12cbc6a03269c1ffa5a1e2517966f55b5955d4ca43e42e70",
+      "file": "assets/gaussian_generator_enlarged.pdf",
+      "sha256": "f1553c539487c6e0a9446d2acc97db7d90d6c02bcdaecea1d1c34c8b315a4c19",
       "slides": [
         "p06"
       ],

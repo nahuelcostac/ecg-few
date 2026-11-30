@@ -1,0 +1,17 @@
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage{fontspec,graphicx}
+\usetikzlibrary{shadows,arrows.meta}
+\IfFontExistsTF{Arial}{\newfontfamily\diagramfont{Arial}}{\newfontfamily\diagramfont{Liberation Sans}}
+\definecolor{UOInk}{HTML}{252C2D}
+\begin{document}
+\color{UOInk}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\path[use as bounding box] (0,-58) rectangle (290,58);
+\node[anchor=west,inner sep=0pt] at (0,0) {\includegraphics[width=159.5mm]{gaussian_generator_components.pdf}};
+\node[draw=black!50,fill=white,rounded corners=3mm,line width=.6pt,minimum width=116mm,minimum height=44mm,inner sep=0pt,drop shadow={shadow xshift=1mm,shadow yshift=-1mm,opacity=.18}] (example) at (227.65,-6.7) {};
+\node[draw={rgb,255:red,142;green,193;blue,116},fill={rgb,255:red,218;green,234;blue,210},rounded corners=.5mm,line width=.7pt,minimum width=42mm,minimum height=6.7mm,inner sep=1mm,font=\diagramfont\bfseries\fontsize{6.12}{7.5}\selectfont] at (227.65,15.3) {A: Ejemplo simulado};
+\node[inner sep=0pt] at (227.65,-6.7) {\includegraphics[width=102mm]{gaussian_generator_example_beat.pdf}};
+\node[inner sep=0pt,font=\diagramfont\bfseries\fontsize{10}{12}\selectfont] at (227.65,-25.2) {RBBB: SÍ\quad ST: SÍ\quad TWI: SÍ};
+\draw[-{Stealth[length=2.5mm,width=2mm]},draw=black!85,line width=.8pt] (142.2,-6.7) -- (example.west);
+\end{tikzpicture}
+\end{document}
